@@ -3334,9 +3334,6 @@
   "82d19e72f239570e": "No matching threads",
   "78a04e0e625c0990": "Update failed",
   "81ca8a49acedf36d": "Checking…",
-  "dbee351bab2cd123": "Downloading…",
-  "bd6818c7f005654c": "Update ready",
-  "ca48915197db99c8": "Restarting…",
   "f803abb4617fbc0f": "App",
   "18040c4f55f3b533": "Version",
   "5d9e3e1823c5639d": "Clear cache for {environment}?",
@@ -5005,12 +5002,6 @@
   "c1669590c816a34d": "The server could not prepare it.",
   "05107295772c05ae": "Drafts could not be loaded.",
   "8108da9208fee6ce": "Triage",
-  "c14f06d3dd13e710": "Could not download the update.",
-  "fb1835b4d5331c79": "Could not save pending state.",
-  "d89d1d0bcb72be71": "Downloaded, but could not restart the app.",
-  "a6f6f92c132e0412": "A new version has been downloaded and installs automatically the next time you leave the app. Install it now instead?",
-  "b0d022fe9d78def7": "Later",
-  "9d3fd34ff062c44b": "Install Now",
   "6753deea17e91bf5": "ChatGPT shared usage",
   "207a400af41d5310": [
     {

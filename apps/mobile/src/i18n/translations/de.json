@@ -3332,9 +3332,6 @@
   "82d19e72f239570e": "Keine passenden Threads",
   "78a04e0e625c0990": "Update fehlgeschlagen",
   "81ca8a49acedf36d": "Wird geprüft…",
-  "dbee351bab2cd123": "Wird heruntergeladen…",
-  "bd6818c7f005654c": "Update bereit",
-  "ca48915197db99c8": "Wird neu gestartet…",
   "f803abb4617fbc0f": "App",
   "18040c4f55f3b533": "Version",
   "5d9e3e1823c5639d": "Cache für {environment} leeren?",
@@ -5003,12 +5000,6 @@
   "c1669590c816a34d": "Der Server konnte es nicht vorbereiten.",
   "05107295772c05ae": "Entwürfe konnten nicht geladen werden.",
   "8108da9208fee6ce": "Triage",
-  "c14f06d3dd13e710": "Das Update konnte nicht heruntergeladen werden.",
-  "fb1835b4d5331c79": "Ausstehender Zustand konnte nicht gespeichert werden.",
-  "d89d1d0bcb72be71": "Heruntergeladen, aber die App konnte nicht neu gestartet werden.",
-  "a6f6f92c132e0412": "Eine neue Version wurde heruntergeladen und wird automatisch installiert, wenn du die App das nächste Mal verlässt. Stattdessen jetzt installieren?",
-  "b0d022fe9d78def7": "Später",
-  "9d3fd34ff062c44b": "Jetzt installieren",
   "6753deea17e91bf5": "Geteilte ChatGPT-Nutzung",
   "207a400af41d5310": [
     {

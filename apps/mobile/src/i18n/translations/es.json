@@ -3327,9 +3327,6 @@
   "82d19e72f239570e": "No hay hilos coincidentes",
   "78a04e0e625c0990": "Falló la actualización",
   "81ca8a49acedf36d": "Comprobando…",
-  "dbee351bab2cd123": "Descargando…",
-  "bd6818c7f005654c": "Actualización lista",
-  "ca48915197db99c8": "Reiniciando…",
   "f803abb4617fbc0f": "App",
   "18040c4f55f3b533": "Versión",
   "5d9e3e1823c5639d": "¿Borrar la caché de {environment}?",
@@ -4996,12 +4993,6 @@
   "c1669590c816a34d": "El servidor no pudo prepararlo.",
   "05107295772c05ae": "No se pudieron cargar los borradores.",
   "8108da9208fee6ce": "Triaje",
-  "c14f06d3dd13e710": "No se pudo descargar la actualización.",
-  "fb1835b4d5331c79": "No se pudo guardar el estado pendiente.",
-  "d89d1d0bcb72be71": "Descargada, pero no se pudo reiniciar la app.",
-  "a6f6f92c132e0412": "Se ha descargado una versión nueva que se instala automáticamente la próxima vez que salgas de la app. ¿Instalarla ahora?",
-  "b0d022fe9d78def7": "Más tarde",
-  "9d3fd34ff062c44b": "Instalar ahora",
   "6753deea17e91bf5": "Uso compartido de ChatGPT",
   "207a400af41d5310": [
     {

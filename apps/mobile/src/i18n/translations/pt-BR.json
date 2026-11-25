@@ -3327,9 +3327,6 @@
   "82d19e72f239570e": "Nenhuma thread correspondente",
   "78a04e0e625c0990": "Falha na atualização",
   "81ca8a49acedf36d": "Verificando…",
-  "dbee351bab2cd123": "Baixando…",
-  "bd6818c7f005654c": "Atualização pronta",
-  "ca48915197db99c8": "Reiniciando…",
   "f803abb4617fbc0f": "App",
   "18040c4f55f3b533": "Versão",
   "5d9e3e1823c5639d": "Limpar o cache de {environment}?",
@@ -4997,12 +4994,6 @@
   "c1669590c816a34d": "O servidor não conseguiu prepará-la.",
   "05107295772c05ae": "Não foi possível carregar os rascunhos.",
   "8108da9208fee6ce": "Triagem",
-  "c14f06d3dd13e710": "Não foi possível baixar a atualização.",
-  "fb1835b4d5331c79": "Não foi possível salvar o estado pendente.",
-  "d89d1d0bcb72be71": "Baixado, mas não foi possível reiniciar o app.",
-  "a6f6f92c132e0412": "Uma nova versão foi baixada e será instalada automaticamente na próxima vez que você sair do app. Instalar agora?",
-  "b0d022fe9d78def7": "Depois",
-  "9d3fd34ff062c44b": "Instalar agora",
   "6753deea17e91bf5": "Uso compartilhado do ChatGPT",
   "207a400af41d5310": [
     {

@@ -3333,9 +3333,6 @@
   "82d19e72f239570e": "Inga matchande trådar",
   "78a04e0e625c0990": "Uppdateringen misslyckades",
   "81ca8a49acedf36d": "Kontrollerar…",
-  "dbee351bab2cd123": "Laddar ned…",
-  "bd6818c7f005654c": "Uppdatering klar",
-  "ca48915197db99c8": "Startar om…",
   "f803abb4617fbc0f": "App",
   "18040c4f55f3b533": "Version",
   "5d9e3e1823c5639d": "Rensa cache för {environment}?",
@@ -5003,12 +5000,6 @@
   "c1669590c816a34d": "Servern kunde inte förbereda det.",
   "05107295772c05ae": "Utkasten kunde inte läsas in.",
   "8108da9208fee6ce": "Triage",
-  "c14f06d3dd13e710": "Kunde inte ladda ned uppdateringen.",
-  "fb1835b4d5331c79": "Kunde inte spara väntande tillstånd.",
-  "d89d1d0bcb72be71": "Nedladdad, men appen kunde inte startas om.",
-  "a6f6f92c132e0412": "En ny version har laddats ned och installeras automatiskt nästa gång du lämnar appen. Vill du installera den nu i stället?",
-  "b0d022fe9d78def7": "Senare",
-  "9d3fd34ff062c44b": "Installera nu",
   "6753deea17e91bf5": "Delad användning i ChatGPT",
   "207a400af41d5310": [
     {
