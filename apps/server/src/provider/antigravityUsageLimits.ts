@@ -19,6 +19,7 @@ import {
   makeUnavailableUsageLimits,
   makeUsageLimits,
 } from "@t3tools/provider-core/server/usageLimits";
+import type { AntigravityInstallationError } from "./AntigravityInstallation.ts";
 
 const SUMMARY_WINDOW_MINS = new Map([
   ["5h", 5 * 60],
@@ -195,7 +196,7 @@ function buildCliUsageEnvironment(input: {
 export const makeAntigravityUsageProbe = Effect.fn("makeAntigravityUsageProbe")(function* (input: {
   readonly profileDirectory: string;
   readonly authMethod: AntigravitySettings["authMethod"];
-  readonly resolveExecutable?: Effect.Effect<string | undefined, unknown>;
+  readonly resolveExecutable?: Effect.Effect<string | undefined, AntigravityInstallationError>;
   readonly baseEnv?: NodeJS.ProcessEnv;
 }) {
   const fs = yield* FileSystem.FileSystem;

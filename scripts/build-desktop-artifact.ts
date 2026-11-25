@@ -2791,6 +2791,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       ...(remoteRuntimeBundled ? [REMOTE_RUNTIME_EXTRA_RESOURCE] : []),
     ],
   };
+  const updateChannel = resolveDesktopUpdateChannel(version);
   // This fork has no remote updater; never emit an app-update manifest or feed URL.
   buildConfig.publish = null;
 
