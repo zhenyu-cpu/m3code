@@ -3279,10 +3279,7 @@
       "v": "v"
     },
     {
-      "c": [
-        " ",
-        "sur l’ordinateur qui a ouvert cette page"
-      ],
+      "c": [" ", "sur l’ordinateur qui a ouvert cette page"],
       "i": 2,
       "t": "span"
     }
@@ -3294,10 +3291,7 @@
       "v": "v"
     },
     {
-      "c": [
-        " ",
-        "· quiconque l’exécute obtient cet accès"
-      ],
+      "c": [" ", "· quiconque l’exécute obtient cet accès"],
       "i": 2,
       "t": "span"
     }
@@ -6585,8 +6579,8 @@
   "e545fcdb83e2c36a": "Ajouter à la revue",
   "2250f241daadd71b": "Ajouter à l’agent",
   "be9b06fae29cc07a": "Tous les commits",
-  "5ef391d5403d7bdd": "{count, plural, one {Afficher plus ({count} restant)} other {Afficher plus ({count} restants)}}",
   "ccd5fc4db08374d7": "{count, plural, one {{count} fichier de test masqué} other {{count} fichiers de test masqués}}",
+  "5ef391d5403d7bdd": "{count, plural, one {Afficher plus ({count} restant)} other {Afficher plus ({count} restants)}}",
   "c12871955b159db4": "vus dans {app}",
   "98b353c208fd7977": "vus",
   "d65b870952bbe4f0": "Ces coches sont conservées ici, pas sur l’hôte",
@@ -8562,6 +8556,55 @@
   "e8622c39abe68f9d": "par défaut",
   "5383ef2d2c09cdf7": "Rechercher des polices…",
   "ea08337bcadd35b4": "Aucune police trouvée.",
+  "a59f85d214be0784": "Enregistrez les serveurs de modèles sur cet ordinateur ou sur votre réseau ({servers}). localhost désigne l'ordinateur qui exécute cet environnement.",
+  "b0a06748154d4f67": "{environment} exécute un serveur M3 Code sans serveurs de modèles.",
+  "49d57330680a7b24": "Redémarrez cette application pour y installer son propre serveur. Les machines SSH sont mises à jour à chaque connexion.",
+  "3afff91e049d176a": "Installez le serveur de cette application sur cet ordinateur pour y utiliser des serveurs de modèles.",
+  "239de1e5faeccb6b": "Aucun environnement connecté.",
+  "7e93bee79a62edcf": "Connectez un environnement pour enregistrer les serveurs de modèles qu'il peut atteindre.",
+  "79ca35232b791625": "Aucun serveur de modèles pour l'instant.",
+  "c02672889b4414a2": "Copié depuis {origin} ; saisissez à nouveau sa clé API.",
+  "ac0d000e8ea84a6c": "Copié depuis {origin}.",
+  "8ab1fa6c0bdb17bc": "{name} sur {origin}",
+  "414388b193921ae1": "Utilisez-le depuis {target} à l'adresse {url}.",
+  "f54067c4081c96ed": "Utiliser {name}",
+  "76d2def7d3b1f0b6": "Lit les images",
+  "3809cba503724011": "Texte uniquement",
+  "18b38b95869bf885": "{label}, en retard",
+  "194caf9e712f1833": "Jetons mis en cache signalés : {answer}",
+  "6ebbd3bef461bc29": "oui",
+  "7244886f22266d63": "inconnu",
+  "1db10e0c4c753e7f": "Supprimer {name} ?",
+  "cd7934cdd7ff6ad4": "Rechercher des serveurs",
+  "27b44316eab62b46": "Ajouter un serveur",
+  "88466f5a03be2419": "Paramètre propre à l’environnement. Sélectionnez un environnement pour le modifier.",
+  "7d950f10a1a83856": "Rechercher des modèles locaux",
+  "b8748b7091d641c5": "Ajouter ici",
+  "1c1ddbbd4567f2ab": "Désactivé",
+  "2487bb78b4951f91": "Rechercher un serveur",
+  "a6b134a328f33649": "Modifier l'adresse",
+  "9ea0945710fdb453": "Aucun modèle signalé.",
+  "0f2bab6cba839c2a": "Pas encore vérifié.",
+  "d84a0c22909368b5": "Vérification des images",
+  "4e9462c4933f7b7f": "Revérifier les images",
+  "7be34eba8c5f8084": "Vérifier les images",
+  "ca6deaf3da2674d0": [
+    "Dernière requête ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " à ",
+    " ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
+  "c424d877a3162380": "Sa clé API est supprimée de cet environnement. Les instances de fournisseur qui lui sont liées affichent un avertissement jusqu'à ce que vous les liiez ailleurs, et les serveurs qui y recourent cessent de le faire. Le serveur lui-même n'est pas modifié.",
+  "a32fc6c5a36b6a95": "Supprimer le serveur",
   "d6ad43bc4b700a88": "Aucune donnée de profil de navigateur à effacer.",
   "ad8efd437b301a37": "Système",
   "42e23caa6ef99cad": "Clair",
@@ -8947,6 +8990,13 @@
   "8c0303c36a69ecc0": "Répartir automatiquement la charge",
   "ebfef435bd266c26": "Préférence de charge de {environment}",
   "a49a651079f9664d": "Les nouveaux fils des projets partagés démarrent sur la machine qui a le plus de CPU et de mémoire libres, pondéré par la préférence de chaque machine.",
+  "363699bf939b6eb1": "Exécuteur de modèles local en une commande, avec registre de modèles intégré et API OpenAI.",
+  "cd0b4e4a67f74306": "Serveur GGUF haute performance (llama-server) avec contrôle fin du cache KV, déchargement GPU et gestion du contexte.",
+  "21e3c6e5f8fa93bb": "Serveur d'inférence MLX natif pour Apple Silicon (mlx_lm.server) avec une utilisation efficace de la mémoire unifiée.",
+  "14803968d4e224df": "Gestionnaire de modèles locaux graphique et sans interface (CLI lms) avec les runtimes GGUF et MLX.",
+  "9381dc9da6e628b1": "Serveur d'inférence PagedAttention à haut débit pour hôtes GPU NVIDIA / Linux.",
+  "995162c2fde96787": "Moteur de service RadixAttention pour les charges de travail de programmation en plusieurs tours avec cache de préfixes rapide.",
+  "02eb8476efed8871": "Pile de service native pure seeded-Omega (omega-router / q36-serve / ollm).",
   "f74a82f2e1bfff13": "{size} Go",
   "65583c3b32a93a9e": "Impossible d'inspecter les moteurs de modèles locaux.",
   "6b5e2355364f831c": "Échec de {action} sur {kind}.",
@@ -10224,7 +10274,6 @@
     " to manage its secret providers."
   ],
   "13d4f258e93f1dc1": "Connectez un environnement pour gérer les fournisseurs de secrets lus par ses variables de fournisseur.",
-  "88466f5a03be2419": "Paramètre propre à l’environnement. Sélectionnez un environnement pour le modifier.",
   "a3538ba5ca802bd7": [
     "Supprimer ",
     {

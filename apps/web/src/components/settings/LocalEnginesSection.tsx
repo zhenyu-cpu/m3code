@@ -43,6 +43,7 @@ import { RefreshIcon } from "../ui/refresh-icon";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Switch } from "../ui/switch";
 import { SettingsRow, SettingsSection } from "./settingsLayout";
+import { LOCAL_ENGINE_DESCRIPTION_COPY } from "./localEngineDescriptionsCopy";
 
 function formatCommandError(
   result: { readonly _tag: string; readonly error?: unknown },
@@ -141,6 +142,7 @@ export function LocalEnginesSection({
   readonly readOnly: boolean;
 }) {
   const gt = useGT();
+  const messages = useMessages();
   const canList = useAtomValue(serverEnvironment.listLocalEngines.permissionAtom(environmentId));
   const canControl = useAtomValue(
     serverEnvironment.controlLocalEngine.permissionAtom(environmentId),
@@ -356,7 +358,11 @@ export function LocalEnginesSection({
                 }
                 description={
                   <span className="flex flex-col gap-1">
-                    <span>{engine.description}</span>
+                    <span>
+                      {LOCAL_ENGINE_DESCRIPTION_COPY[engine.kind]
+                        ? messages(LOCAL_ENGINE_DESCRIPTION_COPY[engine.kind]!)
+                        : engine.description}
+                    </span>
                     {engine.installed ? (
                       <span className="font-mono text-2xs text-muted-foreground">
                         {engine.baseUrl}

@@ -3279,10 +3279,7 @@
       "v": "v"
     },
     {
-      "c": [
-        " ",
-        "no computador que abriu esta página"
-      ],
+      "c": [" ", "no computador que abriu esta página"],
       "i": 2,
       "t": "span"
     }
@@ -3294,10 +3291,7 @@
       "v": "v"
     },
     {
-      "c": [
-        " ",
-        "· quem executar recebe este acesso"
-      ],
+      "c": [" ", "· quem executar recebe este acesso"],
       "i": 2,
       "t": "span"
     }
@@ -6584,8 +6578,8 @@
   "e545fcdb83e2c36a": "Adicionar à revisão",
   "2250f241daadd71b": "Adicionar ao agente",
   "be9b06fae29cc07a": "Todos os commits",
-  "5ef391d5403d7bdd": "{count, plural, one {Mostrar mais ({count} restante)} other {Mostrar mais ({count} restantes)}}",
   "ccd5fc4db08374d7": "{count, plural, one {{count} arquivo de teste oculto} other {{count} arquivos de teste ocultos}}",
+  "5ef391d5403d7bdd": "{count, plural, one {Mostrar mais ({count} restante)} other {Mostrar mais ({count} restantes)}}",
   "c12871955b159db4": "vistos no {app}",
   "98b353c208fd7977": "vistos",
   "d65b870952bbe4f0": "Estas marcações ficam aqui, não no host",
@@ -8561,6 +8555,55 @@
   "e8622c39abe68f9d": "padrão",
   "5383ef2d2c09cdf7": "Pesquisar fontes…",
   "ea08337bcadd35b4": "Nenhuma fonte encontrada.",
+  "a59f85d214be0784": "Registre os servidores de modelos neste computador ou na sua rede ({servers}). localhost significa o computador que executa este ambiente.",
+  "b0a06748154d4f67": "{environment} executa um servidor M3 Code sem servidores de modelos.",
+  "49d57330680a7b24": "Reinicie este app para instalar o próprio servidor lá. Ele atualiza as máquinas SSH a cada conexão.",
+  "3afff91e049d176a": "Instale o servidor deste app naquela máquina para usar servidores de modelos lá.",
+  "239de1e5faeccb6b": "Nenhum ambiente conectado.",
+  "7e93bee79a62edcf": "Conecte um ambiente para registrar os servidores de modelos que ele pode acessar.",
+  "79ca35232b791625": "Ainda não há servidores de modelos.",
+  "c02672889b4414a2": "Copiado de {origin}; digite a chave de API novamente.",
+  "ac0d000e8ea84a6c": "Copiado de {origin}.",
+  "8ab1fa6c0bdb17bc": "{name} em {origin}",
+  "414388b193921ae1": "Use-o de {target} em {url}.",
+  "f54067c4081c96ed": "Usar {name}",
+  "76d2def7d3b1f0b6": "Lê imagens",
+  "3809cba503724011": "Apenas texto",
+  "18b38b95869bf885": "{label}, atrasado",
+  "194caf9e712f1833": "Tokens em cache relatados: {answer}",
+  "6ebbd3bef461bc29": "sim",
+  "7244886f22266d63": "desconhecido",
+  "1db10e0c4c753e7f": "Remover {name}?",
+  "cd7934cdd7ff6ad4": "Encontrar servidores",
+  "27b44316eab62b46": "Adicionar servidor",
+  "88466f5a03be2419": "Configuração do ambiente inteiro. Selecione um ambiente para alterá-la.",
+  "7d950f10a1a83856": "Encontrar modelos locais",
+  "b8748b7091d641c5": "Adicionar aqui",
+  "1c1ddbbd4567f2ab": "Desativado",
+  "2487bb78b4951f91": "Encontrar servidor",
+  "a6b134a328f33649": "Alterar endereço",
+  "9ea0945710fdb453": "Nenhum modelo relatado.",
+  "0f2bab6cba839c2a": "Ainda não verificado.",
+  "d84a0c22909368b5": "Verificando imagens",
+  "4e9462c4933f7b7f": "Verificar imagens novamente",
+  "7be34eba8c5f8084": "Verificar imagens",
+  "ca6deaf3da2674d0": [
+    "Última solicitação ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " às ",
+    " ",
+    {
+      "i": 2,
+      "k": "_gt_value_2",
+      "v": "v"
+    }
+  ],
+  "c424d877a3162380": "A chave de API é excluída deste ambiente. As instâncias de provedor vinculadas a ela mostram um aviso até que você as vincule em outro lugar, e os servidores que recorrem a ela deixam de fazê-lo. O servidor em si não é alterado.",
+  "a32fc6c5a36b6a95": "Remover servidor",
   "d6ad43bc4b700a88": "Os dados do perfil do navegador não estão disponíveis para limpeza.",
   "ad8efd437b301a37": "Sistema",
   "42e23caa6ef99cad": "Claro",
@@ -8946,6 +8989,13 @@
   "8c0303c36a69ecc0": "Balancear carga automaticamente",
   "ebfef435bd266c26": "Preferência de carga de {environment}",
   "a49a651079f9664d": "Novas threads em projetos compartilhados começam na máquina com mais CPU e memória livres, ponderado pela preferência de cada máquina.",
+  "363699bf939b6eb1": "Executor de modelos local com um comando, com registro de modelos integrado e API da OpenAI.",
+  "cd0b4e4a67f74306": "Servidor GGUF de alto desempenho (llama-server) com controle fino do cache KV, offload de GPU e contexto.",
+  "21e3c6e5f8fa93bb": "Servidor de inferência MLX nativo para Apple Silicon (mlx_lm.server) com uso eficiente de memória unificada.",
+  "14803968d4e224df": "Gerenciador de modelos locais desktop e headless (CLI lms) com runtimes GGUF e MLX.",
+  "9381dc9da6e628b1": "Servidor de inferência PagedAttention de alta taxa de transferência para hosts GPU NVIDIA / Linux.",
+  "995162c2fde96787": "Motor de serviço RadixAttention para cargas de trabalho de programação com múltiplas rodadas e cache de prefixo rápido.",
+  "02eb8476efed8871": "Pilha de serviço nativa pura seeded-Omega (omega-router / q36-serve / ollm).",
   "f74a82f2e1bfff13": "{size} GB",
   "65583c3b32a93a9e": "Não foi possível inspecionar os mecanismos de modelos locais.",
   "6b5e2355364f831c": "Falha ao {action} {kind}.",
@@ -10224,7 +10274,6 @@
     " to manage its secret providers."
   ],
   "13d4f258e93f1dc1": "Conecte um ambiente para gerenciar os provedores de segredos de onde as variáveis de provedor dele leem.",
-  "88466f5a03be2419": "Configuração do ambiente inteiro. Selecione um ambiente para alterá-la.",
   "a3538ba5ca802bd7": [
     "Remover ",
     {
