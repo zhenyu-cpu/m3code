@@ -39,6 +39,8 @@ With `origin` on the mirror, use `src` instead of `gh`. PRs into `main` still me
 ## Running dev servers
 
 - `vp run dev` (server + web), `vp run dev:desktop` (Electron), `vp run dev:server`, `vp run dev:web`. See [apps/mobile/README.md](../../apps/mobile/README.md) for mobile.
+- **Daily desktop use:** prefer the packaged Windows build over the dev server. Build it with `vp run dist:desktop:win:x64`, then launch it with `npm run start:desktop:packaged`. Keep `vp run dev:desktop` for code changes only: in local measurements the packaged build starts 68% faster cold (1.67 s vs 5.25 s) and uses 76% less working set (981 MB vs 4,138 MB).
+- **Startup cache regression:** after producing a packaged build, run `npm run check:startup-cache`. It launches the app with a fresh temp/profile and verifies warm startup is at least 20% faster than cold startup.
 - Pass flags directly after the task name (e.g. `vp run dev --home-dir /tmp/t3code-dev`, `--browser`).
 - **State and ports:** Linked worktrees default to `<worktree>/.t3/userdata` (outranking `T3CODE_HOME`) and seed on first start from a read-only snapshot of `~/.t3/userdata/statev2.sqlite` when it is at most 500 MiB (`--no-seed` or `T3CODE_DEV_SEED=0` skips; `vp run migrate-dev-db` refreshes manually). Plain clones and the main checkout default to `~/.t3/dev`. Never point a dev server at `~/.t3/userdata`. Read actual ports from `[dev-runner]` output (`T3CODE_PORT_OFFSET` / `T3CODE_DEV_INSTANCE` override).
 - **Resource monitor:** First start builds `native/resource-monitor` via Cargo when missing; without Rust, dev starts without process telemetry.
