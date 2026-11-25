@@ -8,7 +8,7 @@ import type {
   LocalHostHardware,
 } from "@t3tools/contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { Plural, T, useGT, Var } from "gt-react";
+import { msg, Plural, T, useGT, useMessages, Var } from "gt-react";
 import {
   ArrowUpCircleIcon,
   CpuIcon,
@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { m, type MessageResolver } from "../../i18n/messages";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { Badge } from "../ui/badge";
@@ -59,15 +60,16 @@ function formatCommandError(
   return fallback;
 }
 
-function formatBytes(bytes: number | undefined): string {
+function formatBytes(bytes: number | undefined, resolve: MessageResolver = m): string {
   if (bytes === undefined || !Number.isFinite(bytes) || bytes <= 0) return "-";
   const gb = bytes / 1024 ** 3;
-  if (gb >= 1) return `${gb.toFixed(gb >= 100 ? 0 : 1)} GB`;
+  if (gb >= 1) return resolve(msg("{size} GB"), { size: gb.toFixed(gb >= 100 ? 0 : 1) });
   const mb = bytes / 1024 ** 2;
-  return `${Math.round(mb)} MB`;
+  return resolve(msg("{size} MB"), { size: Math.round(mb) });
 }
 
 function HardwareSummaryBar({ hardware }: { readonly hardware: LocalHostHardware }) {
+  const messages = useMessages();
   const memUsed = Math.max(0, hardware.totalMemoryBytes - hardware.freeMemoryBytes);
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/20 px-4 py-2.5 text-xs text-muted-foreground">
@@ -89,10 +91,10 @@ function HardwareSummaryBar({ hardware }: { readonly hardware: LocalHostHardware
             <T>
               Unified Memory:{" "}
               <strong className="text-foreground">
-                <Var>{formatBytes(memUsed)}</Var>
+                <Var>{formatBytes(memUsed, messages)}</Var>
               </strong>{" "}
-              / <Var>{formatBytes(hardware.totalMemoryBytes)}</Var> (
-              <Var>{formatBytes(hardware.freeMemoryBytes)}</Var> free)
+              / <Var>{formatBytes(hardware.totalMemoryBytes, messages)}</Var> (
+              <Var>{formatBytes(hardware.freeMemoryBytes, messages)}</Var> free)
             </T>
           </span>
         ) : (
@@ -101,9 +103,9 @@ function HardwareSummaryBar({ hardware }: { readonly hardware: LocalHostHardware
               <T>
                 RAM:{" "}
                 <strong className="text-foreground">
-                  <Var>{formatBytes(memUsed)}</Var>
+                  <Var>{formatBytes(memUsed, messages)}</Var>
                 </strong>{" "}
-                / <Var>{formatBytes(hardware.totalMemoryBytes)}</Var>
+                / <Var>{formatBytes(hardware.totalMemoryBytes, messages)}</Var>
               </T>
             </span>
             {hardware.vramTotalBytes !== undefined ? (
@@ -111,9 +113,9 @@ function HardwareSummaryBar({ hardware }: { readonly hardware: LocalHostHardware
                 <T>
                   VRAM:{" "}
                   <strong className="text-foreground">
-                    <Var>{formatBytes(hardware.vramUsedBytes)}</Var>
+                    <Var>{formatBytes(hardware.vramUsedBytes, messages)}</Var>
                   </strong>{" "}
-                  / <Var>{formatBytes(hardware.vramTotalBytes)}</Var>
+                  / <Var>{formatBytes(hardware.vramTotalBytes, messages)}</Var>
                 </T>
               </span>
             ) : null}
@@ -865,6 +867,7 @@ function EngineModelsDialog({
   readonly onSelectDefaultModel: (model: string) => Promise<void>;
 }) {
   const gt = useGT();
+  const messages = useMessages();
   const [pullName, setPullName] = useState("");
   const [busyModel, setBusyModel] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
@@ -973,7 +976,7 @@ function EngineModelsDialog({
                         </div>
                         {model.sizeBytes !== undefined ? (
                           <span className="text-2xs text-muted-foreground">
-                            {formatBytes(model.sizeBytes)}
+                            {formatBytes(model.sizeBytes, messages)}
                           </span>
                         ) : null}
                       </div>
