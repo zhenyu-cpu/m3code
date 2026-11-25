@@ -2791,22 +2791,8 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       ...(remoteRuntimeBundled ? [REMOTE_RUNTIME_EXTRA_RESOURCE] : []),
     ],
   };
-  const updateChannel = resolveDesktopUpdateChannel(version);
-  // Missing publish config infers a GitHub feed from tokens; staging has no repository, so manifest generation would crash.
+  // This fork has no remote updater; never emit an app-update manifest or feed URL.
   buildConfig.publish = null;
-  if (!isDesktopPreviewVersion(version)) {
-    const publishConfig = yield* resolveGitHubPublishConfig(updateChannel);
-    if (publishConfig) {
-      buildConfig.publish = [publishConfig];
-    } else if (mockUpdates) {
-      buildConfig.publish = [
-        {
-          provider: "generic",
-          url: resolveMockUpdateServerUrl(mockUpdateServerPort),
-        },
-      ];
-    }
-  }
 
   if (platform === "mac") {
     const path = yield* Path.Path;

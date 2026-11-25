@@ -774,36 +774,12 @@ jobs:
             "release/*.deb"
             "release/*.exe"
           )
-          # Preview builds have no publish config, so electron-builder writes
-          # no feed manifest for them, but it still emits blockmaps beside the
-          # installers. Neither belongs on a release no updater may follow.
-          if [[ "${{ inputs.release_channel }}" != "preview" ]]; then
-            patterns+=("release/*.blockmap" "release/*.yml")
-          fi
+          # Updater feeds and blockmaps are not published by this fork.
           for pattern in "${patterns[@]}"; do
             for file in $pattern; do
               cp "$file" release-publish/
             done
           done
-
-          if [[ "${{ inputs.platform }}" == "mac" && "${{ inputs.arch }}" != "arm64" ]]; then
-            shopt -s nullglob
-            for manifest in release-publish/*-mac.yml; do
-              mv "$manifest" "${manifest%.yml}-${{ inputs.arch }}.yml"
-            done
-          fi
-
-          # Windows updater metadata is channel-specific (for example
-          # "latest.yml" or "nightly.yml") and carries no arch, so the x64 and
-          # arm64 jobs would upload the same name. Suffix each per-arch copy;
-          # the release job merges them back into one manifest per channel.
-          # builder-debug.yml is electron-builder's config dump, not a feed.
-          if [[ "${{ inputs.platform }}" == "win" ]]; then
-            for manifest in release-publish/*.yml; do
-              [[ "$manifest" == */builder-debug.yml ]] && continue
-              mv "$manifest" "${manifest%.yml}-win-${{ inputs.arch }}.yml"
-            done
-          fi
 
       - name: Collect resource monitor
         shell: bash
@@ -824,7 +800,7 @@ jobs:
           name: desktop-${{ inputs.platform }}-${{ inputs.arch }}
           path: release-publish/*
           if-no-files-found: error
-          # Installers, zips and blockmaps are already compressed; deflating them again saves under 0.3%.
+          # Installers and zips are already compressed; deflating them again saves under 0.3%.
           compression-level: 0
 
       - name: Upload resource monitor

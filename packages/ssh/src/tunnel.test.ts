@@ -305,38 +305,32 @@ describe("ssh tunnel scripts", () => {
     );
   });
 
-  it("reads archive checksums and remote platforms", () => {
-    const hash = "a".repeat(64);
-    const sums = `${"b".repeat(64)}  t3-1.0.0-linux-x64.tar.gz\n${hash} *t3-1.0.0-linux-arm64.tar.gz\n`;
-    assert.strictEqual(SshTunnel.archiveChecksum(sums, "t3-1.0.0-linux-arm64.tar.gz"), hash);
-    assert.isNull(SshTunnel.archiveChecksum(sums, "t3-1.0.0-darwin-arm64.tar.gz"));
-    assert.strictEqual(SshTunnel.remoteArchivePlatformKey("Linux aarch64\n"), "linux-arm64");
-    assert.strictEqual(SshTunnel.remoteArchivePlatformKey("Darwin arm64"), "darwin-arm64");
-    assert.strictEqual(SshTunnel.remoteArchivePlatformKey("Linux x86_64"), "linux-x64");
-    assert.isNull(SshTunnel.remoteArchivePlatformKey("FreeBSD amd64"));
+  it("never embeds a release base URL or download commands", () => {
+    const script = SshTunnel.buildRemoteT3RunnerScript({
+      ...ARCHIVE,
+      releaseBaseUrl: "https://mirror.example.com/t3code",
+      localArchiveDir: "/tmp/archives",
+    });
+    assert.notInclude(script, "mirror.example.com");
+    assert.notInclude(script, "SHA256SUMS");
+    assert.notInclude(script, "curl");
+    assert.notInclude(script, "wget");
+    assert.include(script, "not preinstalled on this host");
   });
 
-  it.effect("installs an uploaded archive without downloading", () =>
+  it.effect("uses a preinstalled pinned runtime without downloading", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const home = yield* fs.makeTempDirectoryScoped({ prefix: "t3-runner-" });
       const version = "1.2.3-mia.1";
-      const uname = yield* spawner.string(ChildProcess.make("uname", ["-sm"]));
-      const archiveName = `t3-${version}-${SshTunnel.remoteArchivePlatformKey(uname)}.tar.gz`;
-      const stage = path.join(home, "stage", "t3-root");
-      yield* fs.makeDirectory(stage, { recursive: true });
-      yield* fs.writeFileString(path.join(stage, "t3"), '#!/bin/sh\necho "fork $*"\n');
-      yield* fs.chmod(path.join(stage, "t3"), 0o755);
-      const uploads = path.join(home, ".t3", "runtime", "uploads");
-      yield* fs.makeDirectory(uploads, { recursive: true });
-      const archivePath = path.join(uploads, archiveName);
-      yield* spawner.string(
-        ChildProcess.make("tar", ["-czf", archivePath, "-C", path.join(home, "stage"), "t3-root"]),
-      );
-      const sums = yield* spawner.string(ChildProcess.make("sha256sum", [archivePath]));
-      yield* fs.writeFileString(`${archivePath}.sha256`, `${sums.split(" ")[0]}\n`);
+      const runtimeDir = path.join(home, ".t3", "runtime", "versions", version);
+      yield* fs.makeDirectory(runtimeDir, { recursive: true });
+      yield* fs.writeFileString(path.join(runtimeDir, "t3"), '#!/bin/sh\necho "fork $*"\n', {
+        mode: 0o755,
+      });
+      yield* fs.writeFileString(path.join(runtimeDir, ".install-complete"), `${version}\n`);
       const script = SshTunnel.buildRemoteT3RunnerScript({
         archiveVersion: version,
         releaseBaseUrl: "http://127.0.0.1:9/unreachable",
@@ -348,58 +342,43 @@ describe("ssh tunnel scripts", () => {
         }),
       );
       assert.strictEqual(stdout, "fork --version\n");
-      const installed = path.join(home, ".t3", "runtime", "versions", version);
-      assert.strictEqual(
-        yield* fs.readFileString(path.join(installed, ".install-complete")),
-        `${version}\n`,
-      );
-      assert.isFalse(yield* fs.exists(archivePath));
-      assert.isFalse(yield* fs.exists(`${archivePath}.sha256`));
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );
 
   it.each([
-    { host: "Darwin x86_64", system: "Darwin", machine: "x86_64", downloads: false },
-    { host: "Darwin arm64", system: "Darwin", machine: "arm64", downloads: true },
-  ])(
-    "only downloads a release archive the host can run: $host",
-    ({ system, machine, downloads }) => {
-      const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-ssh-runner-"));
-      try {
-        const bin = NodePath.join(root, "bin");
-        NodeFS.mkdirSync(bin);
-        NodeFS.mkdirSync(NodePath.join(root, "home"));
-        NodeFS.writeFileSync(
-          NodePath.join(bin, "uname"),
-          `#!/bin/sh\ncase "$1" in -s) echo ${system} ;; -m) echo ${machine} ;; esac\n`,
-          { mode: 0o755 },
-        );
-        NodeFS.writeFileSync(
-          NodePath.join(bin, "curl"),
-          "#!/bin/sh\necho 'download attempt' >&2\necho 'curl: (6) Could not resolve host: github.com' >&2\nexit 6\n",
-          { mode: 0o755 },
-        );
-        const runner = NodePath.join(root, "run-t3.sh");
-        NodeFS.writeFileSync(runner, SshTunnel.buildRemoteT3RunnerScript(ARCHIVE));
-        const result = NodeChildProcess.spawnSync("sh", [runner, "--version"], {
-          encoding: "utf8",
-          env: { HOME: NodePath.join(root, "home"), PATH: `${bin}:${process.env.PATH ?? ""}` },
-        });
-        assert.notEqual(result.status, 0);
-        if (downloads) {
-          assert.include(result.stderr, "download attempt");
-          // A bare curl error does not tell the user that t3 itself could not be downloaded.
-          assert.include(result.stderr, ARCHIVE.archiveVersion);
-          assert.include(result.stderr, "https://github.com/MiaAI-Lab/m3code/releases/download");
-        } else {
-          assert.notInclude(result.stderr, "download attempt");
-          assert.include(result.stderr, "has no t3 release archive.");
-        }
-      } finally {
-        NodeFS.rmSync(root, { recursive: true, force: true });
-      }
-    },
-  );
+    { host: "Darwin x86_64", system: "Darwin", machine: "x86_64" },
+    { host: "Darwin arm64", system: "Darwin", machine: "arm64" },
+    { host: "Linux x86_64", system: "Linux", machine: "x86_64" },
+  ])("requires a preinstalled runtime on $host", ({ system, machine }) => {
+    const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-ssh-runner-"));
+    try {
+      const bin = NodePath.join(root, "bin");
+      NodeFS.mkdirSync(bin);
+      NodeFS.mkdirSync(NodePath.join(root, "home"));
+      NodeFS.writeFileSync(
+        NodePath.join(bin, "uname"),
+        `#!/bin/sh\ncase "$1" in -s) echo ${system} ;; -m) echo ${machine} ;; esac\n`,
+        { mode: 0o755 },
+      );
+      NodeFS.writeFileSync(
+        NodePath.join(bin, "curl"),
+        "#!/bin/sh\necho 'download attempt' >&2\nexit 6\n",
+        { mode: 0o755 },
+      );
+      const runner = NodePath.join(root, "run-t3.sh");
+      NodeFS.writeFileSync(runner, SshTunnel.buildRemoteT3RunnerScript(ARCHIVE));
+      const result = NodeChildProcess.spawnSync("sh", [runner, "--version"], {
+        encoding: "utf8",
+        env: { HOME: NodePath.join(root, "home"), PATH: `${bin}:${process.env.PATH ?? ""}` },
+      });
+      assert.notEqual(result.status, 0);
+      assert.notInclude(result.stderr, "download attempt");
+      assert.include(result.stderr, "Remote updates disabled in this fork");
+      assert.include(result.stderr, ARCHIVE.archiveVersion);
+    } finally {
+      NodeFS.rmSync(root, { recursive: true, force: true });
+    }
+  });
 
   it.each([
     { installed: ARCHIVE.archiveVersion, status: 0, reuses: true },
@@ -413,12 +392,6 @@ describe("ssh tunnel scripts", () => {
         const bin = NodePath.join(root, "bin");
         NodeFS.mkdirSync(bin);
         NodeFS.mkdirSync(NodePath.join(root, "home"));
-        // A host the release archive cannot run on, so only reuse can succeed.
-        NodeFS.writeFileSync(
-          NodePath.join(bin, "uname"),
-          `#!/bin/sh\ncase "$1" in -s) echo Darwin ;; -m) echo x86_64 ;; esac\n`,
-          { mode: 0o755 },
-        );
         NodeFS.writeFileSync(
           NodePath.join(bin, "t3"),
           `#!/bin/sh\ncase "$1" in --version) echo "t3 v${installed}"; exit ${status} ;; *) echo "host t3 $*" ;; esac\n`,
@@ -435,117 +408,13 @@ describe("ssh tunnel scripts", () => {
           assert.equal(result.stdout, "host t3 serve\n");
         } else {
           assert.notEqual(result.status, 0);
-          assert.include(result.stderr, "has no t3 release archive.");
+          assert.include(result.stderr, "Remote updates disabled in this fork");
         }
       } finally {
         NodeFS.rmSync(root, { recursive: true, force: true });
       }
     },
   );
-
-  // sha256sum and shasum escape a newline in a file name they print, so the home path has one.
-  const checksumTools =
-    NodeChildProcess.spawnSync("sh", ["-c", 'command -v "$1"', "sh", "shasum"]).status === 0
-      ? ["sha256sum", "shasum"]
-      : ["sha256sum"];
-  it.each(checksumTools)("names missing gzip after verifying with %s", (checksum) => {
-    const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-ssh-runner-"));
-    try {
-      const bin = NodePath.join(root, "bin");
-      const release = NodePath.join(root, "release");
-      const home = NodePath.join(root, "home\ncache");
-      const archive = `t3-${ARCHIVE.archiveVersion}-linux-x64.tar.gz`;
-      NodeFS.mkdirSync(bin);
-      NodeFS.mkdirSync(home);
-      NodeFS.mkdirSync(NodePath.join(release, "t3"), { recursive: true });
-      NodeFS.writeFileSync(NodePath.join(release, "t3", "t3"), "#!/bin/sh\necho ok\n", {
-        mode: 0o755,
-      });
-      NodeChildProcess.execFileSync("tar", ["-czf", archive, "t3"], { cwd: release });
-      NodeChildProcess.execFileSync("sh", ["-c", `sha256sum ${archive} > SHA256SUMS`], {
-        cwd: release,
-      });
-      for (const tool of [
-        "sh",
-        "mkdir",
-        "mktemp",
-        "cat",
-        "rm",
-        "grep",
-        "cut",
-        checksum,
-        "tar",
-        "mv",
-      ]) {
-        NodeFS.symlinkSync(
-          NodeChildProcess.execFileSync("sh", ["-c", `command -v ${tool}`], {
-            encoding: "utf8",
-          }).trim(),
-          NodePath.join(bin, tool),
-        );
-      }
-      NodeFS.writeFileSync(
-        NodePath.join(bin, "uname"),
-        '#!/bin/sh\ncase "$1" in -s) echo Linux ;; -m) echo x86_64 ;; esac\n',
-        { mode: 0o755 },
-      );
-      NodeFS.writeFileSync(
-        NodePath.join(bin, "curl"),
-        `#!/bin/sh\nfor last; do :; done\nfor a; do case "$a" in http*) src="${release}/\${a##*/}" ;; esac; done\nexec cat "$src" > "$last"\n`,
-        { mode: 0o755 },
-      );
-      const runner = NodePath.join(root, "run-t3.sh");
-      NodeFS.writeFileSync(runner, SshTunnel.buildRemoteT3RunnerScript(ARCHIVE));
-      const result = NodeChildProcess.spawnSync(NodePath.join(bin, "sh"), [runner, "--version"], {
-        encoding: "utf8",
-        env: { HOME: home, PATH: bin },
-      });
-      assert.notEqual(result.status, 0);
-      assert.match(result.stderr, /(missing|needs) gzip/);
-      assert.notInclude(result.stderr, "Cannot exec");
-    } finally {
-      NodeFS.rmSync(root, { recursive: true, force: true });
-    }
-  });
-
-  it("names missing tar before downloading the release archive", () => {
-    const root = NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-ssh-runner-"));
-    try {
-      const bin = NodePath.join(root, "bin");
-      const home = NodePath.join(root, "home");
-      NodeFS.mkdirSync(bin);
-      NodeFS.mkdirSync(home);
-      for (const tool of ["sh", "mkdir", "mktemp", "cat", "rm"]) {
-        NodeFS.symlinkSync(
-          NodeChildProcess.execFileSync("sh", ["-c", `command -v ${tool}`], {
-            encoding: "utf8",
-          }).trim(),
-          NodePath.join(bin, tool),
-        );
-      }
-      NodeFS.writeFileSync(
-        NodePath.join(bin, "uname"),
-        '#!/bin/sh\ncase "$1" in -s) echo Linux ;; -m) echo x86_64 ;; esac\n',
-        { mode: 0o755 },
-      );
-      NodeFS.writeFileSync(
-        NodePath.join(bin, "curl"),
-        '#!/bin/sh\necho "download attempt" >&2\nexit 1\n',
-        { mode: 0o755 },
-      );
-      const runner = NodePath.join(root, "run-t3.sh");
-      NodeFS.writeFileSync(runner, SshTunnel.buildRemoteT3RunnerScript(ARCHIVE));
-      const result = NodeChildProcess.spawnSync(NodePath.join(bin, "sh"), [runner, "--version"], {
-        encoding: "utf8",
-        env: { HOME: home, PATH: bin },
-      });
-      assert.notEqual(result.status, 0);
-      assert.include(result.stderr, "needs tar");
-      assert.notInclude(result.stderr, "download attempt");
-    } finally {
-      NodeFS.rmSync(root, { recursive: true, force: true });
-    }
-  });
 
   it.effect("accepts launch JSON after remote shell startup noise", () => {
     const target = {
