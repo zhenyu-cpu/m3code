@@ -15,6 +15,8 @@ build/
 .logs/
 release/
 release-mock/
+release-nsis/
+release-zip/
 .t3
 .idea/
 apps/web/.playwright
