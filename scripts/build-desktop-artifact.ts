@@ -2900,13 +2900,10 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
         },
       },
     };
-    // electron-updater replaces an installed AppImage in place only when its name has no x.y.z version.
-    if (buildConfig.publish) {
-      buildConfig.appImage = {
-        artifactName:
-          updateChannel === "nightly" ? "M3-Code-Nightly-${arch}.${ext}" : "M3-Code-${arch}.${ext}",
-      };
-    }
+    // No updater in this fork: keep versioned, channel-independent artifact names.
+    buildConfig.appImage = {
+      artifactName: "M3-Code-${version}-${arch}.${ext}",
+    };
     buildConfig.deb = {
       // FPM runs outside the staged app directory, so source paths must be absolute.
       fpm: [
