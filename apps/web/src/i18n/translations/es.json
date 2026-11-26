@@ -2303,71 +2303,9 @@
   "8fffd1cf07b7fbc6": "Configuración de atajos de teclado no válida",
   "9e4394e5b89e57a1": "Restaurando tus hilos…",
   "5579a5d039c6962c": "{count, plural, one {Migrando {total} hilo de la versión anterior. Puedes seguir trabajando mientras termina.} other {Migrando {total} hilos de la versión anterior. Puedes seguir trabajando mientras termina.}}",
-  "f3f037069970a30b": "Install failed",
-  "6d3cb458522ca1ff": "Plugins reloaded",
-  "eea0c6c5371e3293": "Local path, git URL, or github:owner/repo",
-  "94289a28173e294d": "Desactivar",
-  "2c291721a16e936d": "Activar",
-  "9b82b2b99c73e267": "M3 Plugins",
-  "a37646f7c2504a45": "M3 Plugins",
-  "bb8fff52ca52ac6b": [
-    "User-space plugins loaded from",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "k": "_gt_value_2",
-        "v": "v"
-      }
-    }
-  ],
-  "c8e5d8e9e51be6fb": "Recargar",
-  "f53cc2278f5d8808": "Symlink",
-  "b848773fd942cc02": "Install",
-  "9c116592a06f4bf9": [
-    "Drop a folder with ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "plugin.json"
-    },
-    " into",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "k": "_gt_value_3",
-        "v": "v"
-      }
-    },
-    " ",
-    "or install one above."
-  ],
-  "b20ec7ee33222e70": [
-    "Slots: ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "1439e3a619d653ba": [
-    "Events: ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "66213fda21f8d13a": "Panel",
-  "58d8223cc47e7b06": "Tab",
-  "0dbf12855bc3c194": "Modal",
-  "111a44209dc6e701": "Quitar",
-  "ebf33274ee2bbd52": "Plugins",
+  "292b22dd6b2872ea": "Cerrar panel de {name}",
+  "1c5f9ac12b7a8345": "Cerrar pestaña de {name}",
+  "d30b4d24c816fe1a": "Cerrar diálogo de {name}",
   "8117d2b1eaef9f82": [
     "Este entorno lo gestiona ",
     {
@@ -6378,6 +6316,7 @@
   "6ed1357c34d130ae": "Confirmar que el servidor de desarrollo se está ejecutando",
   "8dde65fb15633837": "Abrirlo en el navegador del entorno, que accede a su red",
   "a7cc5ea7388fc0bd": "Revisar el proxy y el firewall",
+  "c8e5d8e9e51be6fb": "Recargar",
   "b54cf7575b169cc2": "Perfil eliminado",
   "47c47bbab985e718": "No se pudo abrir esta dirección",
   "f0287e8bebecf7c2": "Introduce una URL http o https.",
@@ -7583,6 +7522,7 @@
   "f8d29f698314bb6e": "Creando…",
   "647bd066558e1add": "Predeterminado",
   "84dc0da709ddecd1": "Configurar",
+  "94289a28173e294d": "Desactivar",
   "568aae4a722512f5": "Ámbitos concedidos",
   "95e792b0c8b0121a": "Crea un enlace nuevo para compartir desde este cliente.",
   "c70997735272aa6c": "Copia el token y empareja desde otro cliente usando el host accesible de este backend.",
@@ -8160,6 +8100,7 @@
   "d9b97f4f5da2517e": "Desactivar WSL",
   "68916f6f608ece80": "Cambiar de distro",
   "afd31786b2fd29f0": "Endpoint de MagicDNS pendiente",
+  "2c291721a16e936d": "Activar",
   "d087da5017f20fa2": "No hay ningún entorno seleccionado",
   "cb553d31c9d1b1c7": "Conecta un entorno para ver sus ajustes y su acceso.",
   "9a84dc0e80037e05": "Esta app",
@@ -8601,6 +8542,7 @@
       "v": "v"
     }
   ],
+  "111a44209dc6e701": "Quitar",
   "c424d877a3162380": "Su clave API se elimina de este entorno. Las instancias de proveedor vinculadas a él muestran una advertencia hasta que las vincules en otro lugar, y los servidores que recurren a él dejarán de hacerlo. El servidor en sí no se modifica.",
   "a32fc6c5a36b6a95": "Eliminar servidor",
   "d6ad43bc4b700a88": "No hay datos del perfil del navegador que borrar.",
@@ -9223,6 +9165,7 @@
   "9faeefc5fdec317d": "M3 Code will restart and start running a server on this computer again.",
   "5741e027bc5d5e4c": "Reiniciar y desactivar",
   "e09686bd65886c10": "Reiniciar y activar",
+  "ca45b154ff877835": "Error en la solicitud del plugin (estado {status})",
   "b8c82ba62b34f0e4": "Micrófonos, el preferido primero",
   "9fe08946d6dbd618": "Micrófono guardado",
   "8101bb8e3c7427bf": "Subir {name}",
@@ -9285,6 +9228,64 @@
   "dfabc4c20ab78d41": "Ninguna licencia coincide con esa búsqueda.",
   "a6f0345697704afa": "Cargando avisos de código abierto…",
   "9268a10862868fe5": "Repetir la vista previa de la animación del panel",
+  "98855e54b751a4ea": "Plugin instalado",
+  "715ba7e015185017": "Error al instalar: {error}",
+  "409a1013985245fc": "Plugin desactivado",
+  "9e01c3b6de090268": "Plugin activado",
+  "f4f4d16f4b618412": "Error al actualizar el plugin: {error}",
+  "b70c2c0741c87e5d": "Plugin eliminado",
+  "157af7ac6c9f29de": "Error al eliminar: {error}",
+  "6d3cb458522ca1ff": "Plugins reloaded",
+  "c94f44c47bf4a8a6": "Error al recargar: {error}",
+  "c1b7649ac731ed07": "Plugins",
+  "42e720ef08f4cbe6": "Instala un plugin desde una carpeta local, una URL de git o github:owner/repo.",
+  "0c5c5d0cbc7aa199": "Origen del plugin",
+  "eea0c6c5371e3293": "Ruta local, git URL o github:owner/repo",
+  "e937ee0fad517484": "Enlaza la carpeta de origen en lugar de copiarla para que los cambios locales aparezcan tras recargar.",
+  "38c96e4e97492bd8": "Enlazar plugins instalados (symlink)",
+  "60ece062c8d58682": "Vuelve a leer los manifiestos y actualiza los slots activos.",
+  "977dd365c3fd3dd9": "Plugins instalados",
+  "7f46b91052a91322": "Cargando plugins…",
+  "555617fca98703cf": "Leyendo el directorio de plugins.",
+  "c5d0dc884f6bd4dc": "No se pudieron cargar los plugins",
+  "46e9f0d6812ff450": "No hay plugins instalados",
+  "fabf6c4e6fff818b": "v{version} · {runtime}",
+  "4b8dc9dfdb817a64": "v{version} · {runtime} en el puerto {port}",
+  "fa0acb51e24652b3": "Slots: {slots}",
+  "5b44478baafd2069": "ninguno",
+  "fe7e011a5a78a70c": "Events: {events}",
+  "1eb5b93c8c13c4aa": "Error: {error}",
+  "3304425650284acf": [
+    "Los plugins de usuario se cargan desde",
+    " ",
+    { "t": "code", "i": 1, "c": { "i": 2, "k": "_gt_value_2", "v": "v" } },
+    ". Sus slots aparecen en el chat y los plugins pueden intercambiar eventos del bridge."
+  ],
+  "b848773fd942cc02": "Instalar",
+  "9c116592a06f4bf9": [
+    "Arrastra una carpeta con ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "plugin.json"
+    },
+    " en",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": {
+        "i": 3,
+        "k": "_gt_value_3",
+        "v": "v"
+      }
+    },
+    " ",
+    "o instala una arriba."
+  ],
+  "66213fda21f8d13a": "Panel lateral",
+  "58d8223cc47e7b06": "Pestaña",
+  "0dbf12855bc3c194": "Diálogo",
   "1c16849175c9fdd3": "Enviar {signal}",
   "3e2c2cacab23110c": [
     "Enviar ",
@@ -10774,7 +10775,7 @@
   "4889f7885396c26b": "Worktrees",
   "1de0df2b8a4fb96e": "Compartir y acceso",
   "4c70e3e7b3e6c493": "Secretos",
-  "79b768229c9ef672": "Mantenimiento",
+  "79b768229c9ef672": "Maintenance",
   "54b188d65247e42f": "Experimentos",
   "f41ea186c275b56e": "Acerca de",
   "af4b7734da1d5ce7": "Voz",
@@ -11006,6 +11007,15 @@
   "fd4ec272764a2405": "1password bóveda credenciales clave de api",
   "ff679e74f97044e6": "Añadir proveedor de secretos",
   "ddd5990f613aebb4": "nueva bóveda de 1password op cli cuenta",
+  "771054b6d008d94a": "Directorio de plugins",
+  "32fec6178e6ae67d": "plugins carpeta usuario ruta extensión complemento slots",
+  "53f67df2816275f4": "Instalar un plugin",
+  "3eeaa0f7c6bfbee5": "extensión añadir carpeta local URL de git github origen symlink",
+  "91d98425dc9d263d": "Enlace simbólico",
+  "94a8e45aead6c28e": "enlace simbólico carpeta de origen cambios locales",
+  "d9ae0ec7a8aa2f7e": "Recargar plugins",
+  "942060eef98e9ee2": "actualizar manifiestos slots plugins",
+  "b17aa6cb29efa05f": "activar desactivar eliminar panel pestaña diálogo lista",
   "b9b1dccabd2ed00d": "Hilos archivados",
   "f505371f6f6fd624": "restaurar reabrir historial eliminado proyectos",
   "425f7ce2f24cb248": "Secciones de ajustes",

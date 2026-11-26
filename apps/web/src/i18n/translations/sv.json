@@ -2303,71 +2303,9 @@
   "8fffd1cf07b7fbc6": "Ogiltig konfiguration av kortkommandon",
   "9e4394e5b89e57a1": "Återställer dina trådar…",
   "5579a5d039c6962c": "{count, plural, one {Migrerar {total} tråd från den tidigare versionen. Du kan fortsätta arbeta medan det blir klart.} other {Migrerar {total} trådar från den tidigare versionen. Du kan fortsätta arbeta medan det blir klart.}}",
-  "f3f037069970a30b": "Install failed",
-  "6d3cb458522ca1ff": "Plugins reloaded",
-  "eea0c6c5371e3293": "Local path, git URL, or github:owner/repo",
-  "94289a28173e294d": "Inaktivera",
-  "2c291721a16e936d": "Aktivera",
-  "9b82b2b99c73e267": "M3 Plugins",
-  "a37646f7c2504a45": "M3 Plugins",
-  "bb8fff52ca52ac6b": [
-    "User-space plugins loaded from",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "k": "_gt_value_2",
-        "v": "v"
-      }
-    }
-  ],
-  "c8e5d8e9e51be6fb": "Läs in igen",
-  "f53cc2278f5d8808": "Symlink",
-  "b848773fd942cc02": "Install",
-  "9c116592a06f4bf9": [
-    "Drop a folder with ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "plugin.json"
-    },
-    " into",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "k": "_gt_value_3",
-        "v": "v"
-      }
-    },
-    " ",
-    "or install one above."
-  ],
-  "b20ec7ee33222e70": [
-    "Slots: ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "1439e3a619d653ba": [
-    "Events: ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "66213fda21f8d13a": "Panel",
-  "58d8223cc47e7b06": "Tab",
-  "0dbf12855bc3c194": "Modal",
-  "111a44209dc6e701": "Ta bort",
-  "ebf33274ee2bbd52": "Plugins",
+  "292b22dd6b2872ea": "Stäng panelen för {name}",
+  "1c5f9ac12b7a8345": "Stäng fliken för {name}",
+  "d30b4d24c816fe1a": "Stäng dialogrutan för {name}",
   "8117d2b1eaef9f82": [
     "Den här miljön hanteras av ",
     {
@@ -6380,6 +6318,7 @@
   "6ed1357c34d130ae": "Bekräfta att utvecklingsservern körs",
   "8dde65fb15633837": "Öppna den i miljöns webbläsare, som når dess nätverk",
   "a7cc5ea7388fc0bd": "Kontrollera proxyn och brandväggen",
+  "c8e5d8e9e51be6fb": "Läs in igen",
   "b54cf7575b169cc2": "Profilen togs bort",
   "47c47bbab985e718": "Kunde inte öppna den här adressen",
   "f0287e8bebecf7c2": "Ange en http- eller https-URL.",
@@ -7589,6 +7528,7 @@
   "f8d29f698314bb6e": "Skapar…",
   "647bd066558e1add": "Standard",
   "84dc0da709ddecd1": "Konfigurera",
+  "94289a28173e294d": "Inaktivera",
   "568aae4a722512f5": "Beviljade omfång",
   "95e792b0c8b0121a": "Skapa en ny länk att dela från den här klienten.",
   "c70997735272aa6c": "Kopiera token och parkoppla från en annan klient med den här backendens nåbara värd.",
@@ -8166,6 +8106,7 @@
   "d9b97f4f5da2517e": "Inaktivera WSL",
   "68916f6f608ece80": "Byt distribution",
   "afd31786b2fd29f0": "Väntande MagicDNS-slutpunkt",
+  "2c291721a16e936d": "Aktivera",
   "d087da5017f20fa2": "Ingen miljö vald",
   "cb553d31c9d1b1c7": "Anslut en miljö för att visa dess inställningar och åtkomst.",
   "9a84dc0e80037e05": "Den här appen",
@@ -8609,6 +8550,7 @@
       "v": "v"
     }
   ],
+  "111a44209dc6e701": "Ta bort",
   "c424d877a3162380": "Dess API-nyckel tas bort från den här miljön. Providerinstanser som är länkade till den visar en varning tills du länkar dem någon annanstans, och servrar som faller tillbaka till den slutar göra det. Själva servern påverkas inte.",
   "a32fc6c5a36b6a95": "Ta bort server",
   "d6ad43bc4b700a88": "Det finns inga webbläsarprofildata att rensa.",
@@ -9231,6 +9173,7 @@
   "9faeefc5fdec317d": "M3 Code will restart and start running a server on this computer again.",
   "5741e027bc5d5e4c": "Starta om och stäng av",
   "e09686bd65886c10": "Starta om och aktivera",
+  "ca45b154ff877835": "Pluginbegäran misslyckades (status {status})",
   "b8c82ba62b34f0e4": "Mikrofoner, föredragen först",
   "9fe08946d6dbd618": "Sparad mikrofon",
   "8101bb8e3c7427bf": "Flytta upp {name}",
@@ -9293,6 +9236,64 @@
   "dfabc4c20ab78d41": "Inga licenser matchar sökningen.",
   "a6f0345697704afa": "Läser in meddelanden om öppen källkod…",
   "9268a10862868fe5": "Spela upp förhandsvisningen av panelanimeringen igen",
+  "98855e54b751a4ea": "Plugin installerat",
+  "715ba7e015185017": "Installationen misslyckades: {error}",
+  "409a1013985245fc": "Plugin inaktiverat",
+  "9e01c3b6de090268": "Plugin aktiverat",
+  "f4f4d16f4b618412": "Uppdatering av plugin misslyckades: {error}",
+  "b70c2c0741c87e5d": "Plugin borttaget",
+  "157af7ac6c9f29de": "Borttagningen misslyckades: {error}",
+  "6d3cb458522ca1ff": "Plugins reloaded",
+  "c94f44c47bf4a8a6": "Omladdningen misslyckades: {error}",
+  "c1b7649ac731ed07": "Plugins",
+  "42e720ef08f4cbe6": "Installera ett plugin från en lokal mapp, en git-URL eller github:owner/repo.",
+  "0c5c5d0cbc7aa199": "Pluginkälla",
+  "eea0c6c5371e3293": "Lokal sökväg, git URL eller github:owner/repo",
+  "e937ee0fad517484": "Länka källmappen i stället för att kopiera den, så lokala ändringar visas efter en omladdning.",
+  "38c96e4e97492bd8": "Länka installerade plugins (symlink)",
+  "60ece062c8d58682": "Läser om pluginmanifest och uppdaterar aktiva slots.",
+  "977dd365c3fd3dd9": "Installerade plugins",
+  "7f46b91052a91322": "Laddar plugins…",
+  "555617fca98703cf": "Läser pluginkatalogen.",
+  "c5d0dc884f6bd4dc": "Kunde inte ladda plugins",
+  "46e9f0d6812ff450": "Inga plugins installerade",
+  "fabf6c4e6fff818b": "v{version} · {runtime}",
+  "4b8dc9dfdb817a64": "v{version} · {runtime} på port {port}",
+  "fa0acb51e24652b3": "Slots: {slots}",
+  "5b44478baafd2069": "inga",
+  "fe7e011a5a78a70c": "Events: {events}",
+  "1eb5b93c8c13c4aa": "Fel: {error}",
+  "3304425650284acf": [
+    "Plugins i användarutrymmet laddas från",
+    " ",
+    { "t": "code", "i": 1, "c": { "i": 2, "k": "_gt_value_2", "v": "v" } },
+    ". Deras slots visas i chatten och plugins kan utbyta bridge-händelser."
+  ],
+  "b848773fd942cc02": "Installera",
+  "9c116592a06f4bf9": [
+    "Släpp en mapp med ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "plugin.json"
+    },
+    " i",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": {
+        "i": 3,
+        "k": "_gt_value_3",
+        "v": "v"
+      }
+    },
+    " ",
+    "eller installera en ovan."
+  ],
+  "66213fda21f8d13a": "Sidopanel",
+  "58d8223cc47e7b06": "Flik",
+  "0dbf12855bc3c194": "Dialogruta",
   "1c16849175c9fdd3": "Skicka {signal}",
   "3e2c2cacab23110c": [
     "Skicka ",
@@ -10784,7 +10785,7 @@
   "4889f7885396c26b": "Worktrees",
   "1de0df2b8a4fb96e": "Delning och åtkomst",
   "4c70e3e7b3e6c493": "Hemligheter",
-  "79b768229c9ef672": "Underhåll",
+  "79b768229c9ef672": "Maintenance",
   "54b188d65247e42f": "Labs",
   "f41ea186c275b56e": "Om",
   "af4b7734da1d5ce7": "Röst",
@@ -11016,6 +11017,15 @@
   "fd4ec272764a2405": "1password valv autentiseringsuppgifter api-nyckel",
   "ff679e74f97044e6": "Lägg till hemlighetsleverantör",
   "ddd5990f613aebb4": "nytt 1password valv op cli konto",
+  "771054b6d008d94a": "Pluginkatalog",
+  "32fec6178e6ae67d": "plugins mapp användarutrymme sökväg tillägg plugin slots",
+  "53f67df2816275f4": "Installera ett plugin",
+  "3eeaa0f7c6bfbee5": "tillägg lägg till lokal mapp git URL github källa symlink",
+  "91d98425dc9d263d": "Symbolisk länk",
+  "94a8e45aead6c28e": "symbolisk länk källmapp lokala ändringar",
+  "d9ae0ec7a8aa2f7e": "Ladda om plugins",
+  "942060eef98e9ee2": "uppdatera manifest slots plugins",
+  "b17aa6cb29efa05f": "aktivera inaktivera ta bort panel flik dialogruta lista",
   "b9b1dccabd2ed00d": "Arkiverade trådar",
   "f505371f6f6fd624": "återställ öppna igen borttagen historik projekt",
   "425f7ce2f24cb248": "Inställningsavsnitt",

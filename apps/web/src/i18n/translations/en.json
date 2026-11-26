@@ -2303,71 +2303,9 @@
   "8fffd1cf07b7fbc6": "Invalid keybindings configuration",
   "9e4394e5b89e57a1": "Restoring your threads…",
   "5579a5d039c6962c": "{count, plural, one {Migrating {total} thread from the previous version. You can keep working while this finishes.} other {Migrating {total} threads from the previous version. You can keep working while this finishes.}}",
-  "f3f037069970a30b": "Install failed",
-  "6d3cb458522ca1ff": "Plugins reloaded",
-  "eea0c6c5371e3293": "Local path, git URL, or github:owner/repo",
-  "94289a28173e294d": "Disable",
-  "2c291721a16e936d": "Enable",
-  "9b82b2b99c73e267": "M3 Plugins",
-  "a37646f7c2504a45": "M3 Plugins",
-  "bb8fff52ca52ac6b": [
-    "User-space plugins loaded from",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "k": "_gt_value_2",
-        "v": "v"
-      }
-    }
-  ],
-  "c8e5d8e9e51be6fb": "Reload",
-  "f53cc2278f5d8808": "Symlink",
-  "b848773fd942cc02": "Install",
-  "9c116592a06f4bf9": [
-    "Drop a folder with ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "plugin.json"
-    },
-    " into",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "k": "_gt_value_3",
-        "v": "v"
-      }
-    },
-    " ",
-    "or install one above."
-  ],
-  "b20ec7ee33222e70": [
-    "Slots: ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "1439e3a619d653ba": [
-    "Events: ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "66213fda21f8d13a": "Panel",
-  "58d8223cc47e7b06": "Tab",
-  "0dbf12855bc3c194": "Modal",
-  "111a44209dc6e701": "Remove",
-  "ebf33274ee2bbd52": "Plugins",
+  "292b22dd6b2872ea": "Close {name} panel",
+  "1c5f9ac12b7a8345": "Close {name} tab",
+  "d30b4d24c816fe1a": "Close {name} dialog",
   "8117d2b1eaef9f82": [
     "This environment is managed by ",
     {
@@ -6381,6 +6319,7 @@
   "6ed1357c34d130ae": "Confirming the dev server is running",
   "8dde65fb15633837": "Opening it in the environment’s browser, which reaches its network",
   "a7cc5ea7388fc0bd": "Checking the proxy and the firewall",
+  "c8e5d8e9e51be6fb": "Reload",
   "b54cf7575b169cc2": "Removed profile",
   "47c47bbab985e718": "Could not open this address",
   "f0287e8bebecf7c2": "Enter an http or https URL.",
@@ -7590,6 +7529,7 @@
   "f8d29f698314bb6e": "Creating…",
   "647bd066558e1add": "Default",
   "84dc0da709ddecd1": "Setup",
+  "94289a28173e294d": "Disable",
   "568aae4a722512f5": "Granted scopes",
   "95e792b0c8b0121a": "Create a new link to share from this client.",
   "c70997735272aa6c": "Copy the token and pair from another client using this backend's reachable host.",
@@ -8167,6 +8107,7 @@
   "d9b97f4f5da2517e": "Disable WSL",
   "68916f6f608ece80": "Switch distro",
   "afd31786b2fd29f0": "Pending MagicDNS endpoint",
+  "2c291721a16e936d": "Enable",
   "d087da5017f20fa2": "No environment selected",
   "cb553d31c9d1b1c7": "Connect an environment to view its settings and access.",
   "9a84dc0e80037e05": "This app",
@@ -8610,6 +8551,7 @@
       "v": "v"
     }
   ],
+  "111a44209dc6e701": "Remove",
   "c424d877a3162380": "Its API key is deleted from this environment. Provider instances linked to it show a warning until you link them elsewhere, and servers that fall back to it stop doing so. The server itself is untouched.",
   "a32fc6c5a36b6a95": "Remove server",
   "d6ad43bc4b700a88": "Browser profile data is not available to clear.",
@@ -9232,6 +9174,7 @@
   "9faeefc5fdec317d": "M3 Code will restart and start running a server on this computer again.",
   "5741e027bc5d5e4c": "Restart and turn off",
   "e09686bd65886c10": "Restart and turn on",
+  "ca45b154ff877835": "Plugin request failed (status {status})",
   "b8c82ba62b34f0e4": "Microphones, preferred first",
   "9fe08946d6dbd618": "Saved microphone",
   "8101bb8e3c7427bf": "Move {name} up",
@@ -9294,6 +9237,72 @@
   "dfabc4c20ab78d41": "No licenses match that search.",
   "a6f0345697704afa": "Loading open-source notices…",
   "9268a10862868fe5": "Replay panel animation preview",
+  "98855e54b751a4ea": "Plugin installed",
+  "715ba7e015185017": "Install failed: {error}",
+  "409a1013985245fc": "Plugin disabled",
+  "9e01c3b6de090268": "Plugin enabled",
+  "f4f4d16f4b618412": "Plugin update failed: {error}",
+  "b70c2c0741c87e5d": "Plugin removed",
+  "157af7ac6c9f29de": "Remove failed: {error}",
+  "6d3cb458522ca1ff": "Plugins reloaded",
+  "c94f44c47bf4a8a6": "Reload failed: {error}",
+  "c1b7649ac731ed07": "Plugins",
+  "42e720ef08f4cbe6": "Install a plugin from a local folder, a git URL, or github:owner/repo.",
+  "0c5c5d0cbc7aa199": "Plugin source",
+  "eea0c6c5371e3293": "Local path, git URL, or github:owner/repo",
+  "e937ee0fad517484": "Link the source folder instead of copying it, so local edits appear after a reload.",
+  "38c96e4e97492bd8": "Symlink installed plugins",
+  "60ece062c8d58682": "Re-read plugin manifests and refresh the active slots.",
+  "977dd365c3fd3dd9": "Installed plugins",
+  "7f46b91052a91322": "Loading plugins…",
+  "555617fca98703cf": "Reading the plugin directory.",
+  "c5d0dc884f6bd4dc": "Couldn't load plugins",
+  "46e9f0d6812ff450": "No plugins installed",
+  "fabf6c4e6fff818b": "v{version} · {runtime}",
+  "4b8dc9dfdb817a64": "v{version} · {runtime} on port {port}",
+  "fa0acb51e24652b3": "Slots: {slots}",
+  "5b44478baafd2069": "none",
+  "fe7e011a5a78a70c": "Events: {events}",
+  "1eb5b93c8c13c4aa": "Error: {error}",
+  "3304425650284acf": [
+    "User-space plugins are loaded from",
+    " ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "k": "_gt_value_2",
+        "v": "v"
+      }
+    },
+    ". Their slots appear in chat, and plugins can exchange bridge events."
+  ],
+  "b848773fd942cc02": "Install",
+  "9c116592a06f4bf9": [
+    "Drop a folder with ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "plugin.json"
+    },
+    " into",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": {
+        "i": 3,
+        "k": "_gt_value_3",
+        "v": "v"
+      }
+    },
+    " ",
+    "or install one above."
+  ],
+  "66213fda21f8d13a": "Panel",
+  "58d8223cc47e7b06": "Tab",
+  "0dbf12855bc3c194": "Modal",
   "1c16849175c9fdd3": "Send {signal}",
   "3e2c2cacab23110c": [
     "Send ",
@@ -11017,6 +11026,15 @@
   "fd4ec272764a2405": "1password vault credentials api key",
   "ff679e74f97044e6": "Add secret provider",
   "ddd5990f613aebb4": "new 1password vault op cli account",
+  "771054b6d008d94a": "Plugin directory",
+  "32fec6178e6ae67d": "plugins folder user space path extension addon slots",
+  "53f67df2816275f4": "Install a plugin",
+  "3eeaa0f7c6bfbee5": "extension add local folder git URL github source symlink",
+  "91d98425dc9d263d": "Symlink",
+  "94a8e45aead6c28e": "symbolic link source folder local edits",
+  "d9ae0ec7a8aa2f7e": "Reload plugins",
+  "942060eef98e9ee2": "refresh manifests slots plugins",
+  "b17aa6cb29efa05f": "enable disable remove panel tab modal list",
   "b9b1dccabd2ed00d": "Archived threads",
   "f505371f6f6fd624": "restore reopen deleted history projects",
   "425f7ce2f24cb248": "Settings sections",

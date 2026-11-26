@@ -40,6 +40,7 @@ export type SettingsPath =
   | "/settings/secrets"
   | "/settings/maintenance"
   | "/settings/labs"
+  | "/settings/plugins"
   | "/settings/about"
   | "/settings/archived";
 
@@ -117,6 +118,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/secrets": msg("Secrets"),
   "/settings/maintenance": msg("Maintenance"),
   "/settings/labs": msg("Labs"),
+  "/settings/plugins": msg("Plugins"),
   "/settings/about": msg("About"),
   "/settings/voice": msg("Voice"),
   "/settings/archived": msg("Archive"),
@@ -174,7 +176,13 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   {
     heading: msg("More"),
     headingHidden: true,
-    paths: ["/settings/maintenance", "/settings/labs", "/settings/about", "/settings/archived"],
+    paths: [
+      "/settings/maintenance",
+      "/settings/labs",
+      "/settings/plugins",
+      "/settings/about",
+      "/settings/archived",
+    ],
   },
 ];
 
@@ -1539,6 +1547,41 @@ export const SETTINGS_SEARCH_ITEMS = [
     secretProvidersOnly: true,
   },
   {
+    id: "plugins-directory",
+    title: msg("Plugin directory"),
+    to: "/settings/plugins",
+    targetId: "plugins-directory",
+    searchTerms: [msg("plugins folder user space path extension addon slots")],
+  },
+  {
+    id: "plugins-install",
+    title: msg("Install a plugin"),
+    to: "/settings/plugins",
+    targetId: "plugins-install",
+    searchTerms: [msg("extension add local folder git URL github source symlink")],
+  },
+  {
+    id: "plugins-symlink",
+    title: msg("Symlink"),
+    to: "/settings/plugins",
+    targetId: "plugins-symlink",
+    searchTerms: [msg("symbolic link source folder local edits")],
+  },
+  {
+    id: "plugins-reload",
+    title: msg("Reload plugins"),
+    to: "/settings/plugins",
+    targetId: "plugins-reload",
+    searchTerms: [msg("refresh manifests slots plugins")],
+  },
+  {
+    id: "plugins-installed",
+    title: msg("Installed plugins"),
+    to: "/settings/plugins",
+    targetId: "plugins-installed",
+    searchTerms: [msg("enable disable remove panel tab modal list")],
+  },
+  {
     id: "archive",
     title: msg("Archived threads"),
     to: "/settings/archived",
@@ -1573,6 +1616,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/scheduled-tasks": null,
   "/settings/maintenance": null,
   "/settings/labs": null,
+  "/settings/plugins": null,
   "/settings/about": null,
   "/settings/archived": "project-defaults",
 };

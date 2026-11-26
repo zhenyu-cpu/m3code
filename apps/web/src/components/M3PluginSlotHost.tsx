@@ -1,34 +1,19 @@
-import { T, Var, useGT } from "gt-react";
+import { useGT } from "gt-react";
+import { XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
+import { Button } from "./ui/button";
+import { useStableCallback } from "../hooks/useStableCallback";
+import {
+  listM3Plugins,
+  PLUGINS_CHANGED_EVENT,
+  PLUGIN_OPEN_SLOT_EVENT,
+  type M3PluginRecord,
+  type M3PluginSlot,
+  type PluginOpenSlotDetail,
+} from "./settings/m3Plugins";
+
 const M3_PLUGIN_BRIDGE_VERSION = 1 as const;
-const API_BASE = "/api/m3-plugins";
-
-type M3PluginSlot = "sidebar-tab" | "right-panel" | "thread-toolbar" | "modal";
-
-interface M3PluginManifest {
-  readonly id: string;
-  readonly name: string;
-  readonly version: string;
-  readonly description?: string;
-  readonly runtime: { readonly type: "static" | "sidecar" };
-  readonly slots: ReadonlyArray<M3PluginSlot>;
-  readonly subscriptions: ReadonlyArray<string>;
-}
-
-interface M3PluginRecord {
-  readonly manifest: M3PluginManifest;
-  readonly enabled: boolean;
-  readonly status: "active" | "disabled" | "starting" | "error";
-  readonly entryUrl: string | null;
-  readonly sidecarPort: number | null;
-  readonly errorMessage?: string;
-}
-
-interface PluginListResponse {
-  readonly pluginsDir: string;
-  readonly plugins: ReadonlyArray<M3PluginRecord>;
-}
 
 interface BridgeCommandMessage {
   readonly version: typeof M3_PLUGIN_BRIDGE_VERSION;
@@ -79,54 +64,62 @@ function buildBridgeEvent(eventName: string, payload: Record<string, unknown>) {
 
 /**
  * Single-line integration seam for `apps/web/src/routes/_chat.tsx`.
- * Renders sandboxed `<iframe>` slots (`sidebar-tab`, `right-panel`, `thread-toolbar`, `modal`),
- * manages the versioned `postMessage` Event Bridge, and provides a self-contained Plugin Manager.
+ * Renders sandboxed `<iframe>` slots (`sidebar-tab`, `right-panel`, `thread-toolbar`, `modal`)
+ * and manages the versioned `postMessage` Event Bridge.
  */
 export function M3PluginSlotHost() {
   const gt = useGT();
   const [plugins, setPlugins] = useState<ReadonlyArray<M3PluginRecord>>([]);
-  const [pluginsDir, setPluginsDir] = useState<string>("~/.m3/plugins");
-  const [managerOpen, setManagerOpen] = useState(false);
   const [activeRightPluginId, setActiveRightPluginId] = useState<string | null>(null);
   const [activeTabPluginId, setActiveTabPluginId] = useState<string | null>(null);
   const [activeModalPluginId, setActiveModalPluginId] = useState<string | null>(null);
-  const [installSource, setInstallSource] = useState("");
-  const [installLink, setInstallLink] = useState(false);
-  const [busy, setBusy] = useState(false);
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
 
   const iframeRefs = useRef<Map<string, HTMLIFrameElement>>(new Map());
 
-  const fetchPlugins = async () => {
-    try {
-      const response = await fetch(API_BASE, { cache: "no-store" });
-      if (!response.ok) return;
-      const data = (await response.json()) as PluginListResponse;
-      setPlugins(data.plugins ?? []);
-      if (data.pluginsDir) setPluginsDir(data.pluginsDir);
-    } catch {
-      // Server may still be booting.
-    }
-  };
+  const applyPlugins = useStableCallback((records: ReadonlyArray<M3PluginRecord>) => {
+    setPlugins(records);
+    const ids = new Set(records.map((plugin) => plugin.manifest.id));
+    setActiveRightPluginId((id) => (id !== null && !ids.has(id) ? null : id));
+    setActiveTabPluginId((id) => (id !== null && !ids.has(id) ? null : id));
+    setActiveModalPluginId((id) => (id !== null && !ids.has(id) ? null : id));
+  });
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- initial plugin discovery fetch on mount
   useEffect(() => {
     let cancelled = false;
-    void (async () => {
-      try {
-        const response = await fetch(API_BASE, { cache: "no-store" });
-        if (!response.ok || cancelled) return;
-        const data = (await response.json()) as PluginListResponse;
-        if (cancelled) return;
-        setPlugins(data.plugins ?? []);
-        if (data.pluginsDir) setPluginsDir(data.pluginsDir);
-      } catch {
+    void listM3Plugins()
+      .then((data) => {
+        if (!cancelled) applyPlugins(data.plugins ?? []);
+      })
+      .catch(() => {
         // Server may still be booting.
-      }
-    })();
+      });
     return () => {
       cancelled = true;
     };
+  }, [applyPlugins]);
+
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- window event from settings opens a plugin slot
+  useEffect(() => {
+    const openSlot = (event: Event) => {
+      const { pluginId, slot } = (event as CustomEvent<PluginOpenSlotDetail>).detail;
+      switch (slot) {
+        case "right-panel":
+          setActiveRightPluginId(pluginId);
+          break;
+        case "sidebar-tab":
+          setActiveTabPluginId(pluginId);
+          break;
+        case "modal":
+          setActiveModalPluginId(pluginId);
+          break;
+        case "thread-toolbar":
+          break;
+      }
+    };
+    window.addEventListener(PLUGIN_OPEN_SLOT_EVENT, openSlot);
+    return () => window.removeEventListener(PLUGIN_OPEN_SLOT_EVENT, openSlot);
   }, []);
 
   const broadcastEvent = (eventName: string, payload: Record<string, unknown>) => {
@@ -144,6 +137,21 @@ export function M3PluginSlotHost() {
       frame?.contentWindow?.postMessage(message, "*");
     }
   };
+
+  // Settings owns plugin mutations; the slot host follows its changes and notifies live iframes.
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- settings edits refresh the slot registry
+  useEffect(() => {
+    const refresh = () => {
+      broadcastEvent("plugins:reloaded", {});
+      void listM3Plugins()
+        .then((data) => setPlugins(data.plugins ?? []))
+        .catch(() => {
+          // Keep the last known plugin list when a refresh fails.
+        });
+    };
+    window.addEventListener(PLUGINS_CHANGED_EVENT, refresh);
+    return () => window.removeEventListener(PLUGINS_CHANGED_EVENT, refresh);
+  }, [broadcastEvent]);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- window postMessage listener for sandboxed plugin iframes
   useEffect(() => {
@@ -224,112 +232,19 @@ export function M3PluginSlotHost() {
     else iframeRefs.current.delete(pluginId);
   };
 
-  const handleInstall = async () => {
-    const source = installSource.trim();
-    if (!source) return;
-    setBusy(true);
-    try {
-      const response = await fetch(`${API_BASE}/install`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ source, link: installLink }),
-      });
-      const json = (await response.json()) as { ok?: boolean; error?: string };
-      if (!response.ok || !json.ok) {
-        setStatusBanner(json.error ?? gt("Install failed"));
-      } else {
-        setInstallSource("");
-        await fetchPlugins();
-        broadcastEvent("plugins:reloaded", { source });
-      }
-    } catch {
-      // Ignore transient network errors during install.
-    }
-    setBusy(false);
-  };
-
-  const handleToggle = async (pluginId: string, enabled: boolean) => {
-    setBusy(true);
-    try {
-      await fetch(`${API_BASE}/toggle`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ pluginId, enabled }),
-      });
-      await fetchPlugins();
-    } catch {
-      // Ignore transient network errors during toggle.
-    }
-    setBusy(false);
-  };
-
-  const handleUninstall = async (pluginId: string) => {
-    setBusy(true);
-    try {
-      await fetch(`${API_BASE}/uninstall`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ pluginId }),
-      });
-      if (activeRightPluginId === pluginId) setActiveRightPluginId(null);
-      if (activeTabPluginId === pluginId) setActiveTabPluginId(null);
-      if (activeModalPluginId === pluginId) setActiveModalPluginId(null);
-      await fetchPlugins();
-    } catch {
-      // Ignore transient network errors during uninstall.
-    }
-    setBusy(false);
-  };
-
-  const handleReload = async () => {
-    setBusy(true);
-    try {
-      await fetch(`${API_BASE}/reload`, { method: "POST" });
-      await fetchPlugins();
-      setStatusBanner(gt("Plugins reloaded"));
-      window.setTimeout(() => setStatusBanner(null), 2500);
-    } catch {
-      // Ignore transient network errors during reload.
-    }
-    setBusy(false);
-  };
-
   return (
     <>
       {statusBanner ? (
         <div
           role="status"
-          style={{
-            position: "fixed",
-            bottom: 52,
-            right: 16,
-            zIndex: 70,
-            maxWidth: 360,
-            padding: "8px 12px",
-            borderRadius: 8,
-            fontSize: 12,
-            background: "var(--popover, #18181b)",
-            color: "var(--popover-foreground, #fafafa)",
-            border: "1px solid var(--border, #27272a)",
-            boxShadow: "0 8px 24px rgba(0,0,0,0.35)",
-          }}
+          className="fixed right-4 bottom-13 z-[70] max-w-90 rounded-lg border border-border bg-popover px-3 py-2 text-xs text-popover-foreground shadow-lg"
         >
           {statusBanner}
         </div>
       ) : null}
 
       {toolbarPlugins.length > 0 ? (
-        <div
-          style={{
-            position: "fixed",
-            top: 8,
-            right: 140,
-            zIndex: 45,
-            display: "flex",
-            gap: 6,
-            alignItems: "center",
-          }}
-        >
+        <div className="fixed top-2 right-35 z-[45] flex items-center gap-1.5">
           {toolbarPlugins.map((plugin) => (
             <iframe
               key={plugin.manifest.id}
@@ -337,13 +252,7 @@ export function M3PluginSlotHost() {
               title={plugin.manifest.name}
               src={plugin.entryUrl ?? undefined}
               sandbox="allow-scripts allow-forms allow-same-origin"
-              style={{
-                height: 32,
-                width: 180,
-                border: "1px solid var(--border, #27272a)",
-                borderRadius: 6,
-                background: "transparent",
-              }}
+              className="h-8 w-45 rounded-md border border-border bg-transparent"
             />
           ))}
         </div>
@@ -352,49 +261,27 @@ export function M3PluginSlotHost() {
       {activeRightPlugin?.entryUrl ? (
         <aside
           aria-label={activeRightPlugin.manifest.name}
-          style={{
-            position: "fixed",
-            top: 0,
-            right: 0,
-            bottom: 0,
-            width: 420,
-            maxWidth: "90vw",
-            zIndex: 55,
-            display: "flex",
-            flexDirection: "column",
-            background: "var(--background, #09090b)",
-            borderLeft: "1px solid var(--border, #27272a)",
-            boxShadow: "-8px 0 32px rgba(0,0,0,0.35)",
-          }}
+          className="fixed inset-y-0 right-0 z-[55] flex w-105 max-w-[90vw] flex-col border-l border-border bg-background shadow-lg"
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              padding: "8px 12px",
-              borderBottom: "1px solid var(--border, #27272a)",
-              fontSize: 12,
-              fontWeight: 600,
-            }}
-          >
+          <div className="flex items-center justify-between border-b border-border px-3 py-2 text-xs font-semibold">
             <span>
               {activeRightPlugin.manifest.name} (v{activeRightPlugin.manifest.version})
             </span>
-            <button
-              type="button"
+            <Button
+              size="icon-micro"
+              variant="ghost"
+              aria-label={gt("Close {name} panel", { name: activeRightPlugin.manifest.name })}
               onClick={() => setActiveRightPluginId(null)}
-              style={{ cursor: "pointer", padding: "2px 6px", fontSize: 12 }}
             >
-              ✕
-            </button>
+              <XIcon className="size-3.5" />
+            </Button>
           </div>
           <iframe
             ref={registerIframe(activeRightPlugin.manifest.id)}
             title={activeRightPlugin.manifest.name}
             src={activeRightPlugin.entryUrl}
             sandbox="allow-scripts allow-forms allow-same-origin"
-            style={{ flex: 1, width: "100%", border: 0 }}
+            className="min-h-0 w-full flex-1 border-0"
           />
         </aside>
       ) : null}
@@ -402,405 +289,59 @@ export function M3PluginSlotHost() {
       {activeTabPlugin?.entryUrl ? (
         <div
           aria-label={activeTabPlugin.manifest.name}
-          style={{
-            position: "fixed",
-            inset: 24,
-            zIndex: 60,
-            display: "flex",
-            flexDirection: "column",
-            borderRadius: 12,
-            overflow: "hidden",
-            background: "var(--background, #09090b)",
-            border: "1px solid var(--border, #27272a)",
-            boxShadow: "0 16px 48px rgba(0,0,0,0.5)",
-          }}
+          className="fixed inset-6 z-[60] flex flex-col overflow-hidden rounded-xl border border-border bg-background shadow-xl"
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              padding: "10px 14px",
-              borderBottom: "1px solid var(--border, #27272a)",
-              fontSize: 13,
-              fontWeight: 600,
-            }}
-          >
+          <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5 text-sm font-semibold">
             <span>{activeTabPlugin.manifest.name}</span>
-            <button
-              type="button"
+            <Button
+              size="icon-micro"
+              variant="ghost"
+              aria-label={gt("Close {name} tab", { name: activeTabPlugin.manifest.name })}
               onClick={() => setActiveTabPluginId(null)}
-              style={{ cursor: "pointer", padding: "2px 8px", fontSize: 12 }}
             >
-              ✕
-            </button>
+              <XIcon className="size-3.5" />
+            </Button>
           </div>
           <iframe
             ref={registerIframe(activeTabPlugin.manifest.id)}
             title={activeTabPlugin.manifest.name}
             src={activeTabPlugin.entryUrl}
             sandbox="allow-scripts allow-forms allow-same-origin"
-            style={{ flex: 1, width: "100%", border: 0 }}
+            className="min-h-0 w-full flex-1 border-0"
           />
         </div>
       ) : null}
 
       {activeModalPlugin?.entryUrl ? (
         <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 65,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "rgba(0,0,0,0.55)",
-          }}
+          className="fixed inset-0 z-[65] flex items-center justify-center bg-black/55"
           onClick={() => setActiveModalPluginId(null)}
         >
           <div
-            style={{
-              width: 640,
-              maxWidth: "92vw",
-              height: 480,
-              maxHeight: "85vh",
-              display: "flex",
-              flexDirection: "column",
-              borderRadius: 12,
-              overflow: "hidden",
-              background: "var(--background, #09090b)",
-              border: "1px solid var(--border, #27272a)",
-            }}
+            className="flex h-120 max-h-[85vh] w-160 max-w-[92vw] flex-col overflow-hidden rounded-xl border border-border bg-background"
             onClick={(event) => event.stopPropagation()}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "10px 14px",
-                borderBottom: "1px solid var(--border, #27272a)",
-                fontSize: 13,
-                fontWeight: 600,
-              }}
-            >
+            <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5 text-sm font-semibold">
               <span>{activeModalPlugin.manifest.name}</span>
-              <button
-                type="button"
+              <Button
+                size="icon-micro"
+                variant="ghost"
+                aria-label={gt("Close {name} dialog", { name: activeModalPlugin.manifest.name })}
                 onClick={() => setActiveModalPluginId(null)}
-                style={{ cursor: "pointer", padding: "2px 8px", fontSize: 12 }}
               >
-                ✕
-              </button>
+                <XIcon className="size-3.5" />
+              </Button>
             </div>
             <iframe
               ref={registerIframe(activeModalPlugin.manifest.id)}
               title={activeModalPlugin.manifest.name}
               src={activeModalPlugin.entryUrl}
               sandbox="allow-scripts allow-forms allow-same-origin"
-              style={{ flex: 1, width: "100%", border: 0 }}
+              className="min-h-0 w-full flex-1 border-0"
             />
           </div>
         </div>
       ) : null}
-
-      {managerOpen ? (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 68,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "rgba(0,0,0,0.55)",
-          }}
-          onClick={() => setManagerOpen(false)}
-        >
-          <div
-            style={{
-              width: 640,
-              maxWidth: "92vw",
-              maxHeight: "82vh",
-              overflow: "auto",
-              borderRadius: 12,
-              padding: 18,
-              background: "var(--background, #09090b)",
-              color: "var(--foreground, #fafafa)",
-              border: "1px solid var(--border, #27272a)",
-              boxShadow: "0 16px 48px rgba(0,0,0,0.55)",
-            }}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div>
-                <h2 style={{ fontSize: 15, fontWeight: 600, margin: 0 }}>
-                  <T>M3 Plugins</T>
-                </h2>
-                <p style={{ fontSize: 11, opacity: 0.7, margin: "2px 0 0" }}>
-                  <T>
-                    User-space plugins loaded from{" "}
-                    <code>
-                      <Var>{pluginsDir}</Var>
-                    </code>
-                  </T>
-                </p>
-              </div>
-              <div style={{ display: "flex", gap: 6 }}>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => void handleReload()}
-                  style={{
-                    fontSize: 12,
-                    padding: "4px 10px",
-                    borderRadius: 6,
-                    border: "1px solid var(--border, #27272a)",
-                    cursor: "pointer",
-                  }}
-                >
-                  <T>Reload</T>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setManagerOpen(false)}
-                  style={{ fontSize: 12, padding: "4px 8px", borderRadius: 6, cursor: "pointer" }}
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-
-            <div style={{ display: "flex", gap: 8, marginTop: 14, alignItems: "center" }}>
-              <input
-                value={installSource}
-                onChange={(event) => setInstallSource(event.target.value)}
-                placeholder={gt("Local path, git URL, or github:owner/repo")}
-                disabled={busy}
-                style={{
-                  flex: 1,
-                  fontSize: 12,
-                  padding: "6px 10px",
-                  borderRadius: 6,
-                  border: "1px solid var(--border, #27272a)",
-                  background: "transparent",
-                }}
-              />
-              <label style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11 }}>
-                <input
-                  type="checkbox"
-                  checked={installLink}
-                  onChange={(event) => setInstallLink(event.target.checked)}
-                />
-                <T>Symlink</T>
-              </label>
-              <button
-                type="button"
-                disabled={busy || installSource.trim().length === 0}
-                onClick={() => void handleInstall()}
-                style={{
-                  fontSize: 12,
-                  padding: "6px 12px",
-                  borderRadius: 6,
-                  border: "1px solid var(--border, #27272a)",
-                  cursor: "pointer",
-                }}
-              >
-                <T>Install</T>
-              </button>
-            </div>
-
-            <div style={{ marginTop: 14, display: "flex", flexDirection: "column", gap: 8 }}>
-              {plugins.length === 0 ? (
-                <p style={{ fontSize: 12, opacity: 0.7, textAlign: "center", padding: "24px 0" }}>
-                  <T>
-                    Drop a folder with <code>plugin.json</code> into{" "}
-                    <code>
-                      <Var>{pluginsDir}</Var>
-                    </code>{" "}
-                    or install one above.
-                  </T>
-                </p>
-              ) : (
-                plugins.map((plugin) => (
-                  <div
-                    key={plugin.manifest.id}
-                    style={{
-                      padding: 10,
-                      borderRadius: 8,
-                      border: "1px solid var(--border, #27272a)",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: 12,
-                    }}
-                  >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontSize: 13, fontWeight: 600 }}>
-                        {plugin.manifest.name}{" "}
-                        <span style={{ fontSize: 11, opacity: 0.65 }}>
-                          v{plugin.manifest.version} · {plugin.manifest.runtime.type}
-                          {plugin.sidecarPort ? ` :${plugin.sidecarPort}` : ""}
-                        </span>
-                      </div>
-                      {plugin.manifest.description ? (
-                        <div style={{ fontSize: 11, opacity: 0.75, marginTop: 2 }}>
-                          {plugin.manifest.description}
-                        </div>
-                      ) : null}
-                      {plugin.errorMessage ? (
-                        <div style={{ fontSize: 11, color: "#f87171", marginTop: 2 }}>
-                          {plugin.errorMessage}
-                        </div>
-                      ) : null}
-                      <div style={{ fontSize: 10, opacity: 0.6, marginTop: 3 }}>
-                        <T>
-                          Slots: <Var>{plugin.manifest.slots.join(", ")}</Var>
-                        </T>
-                        {plugin.manifest.subscriptions.length > 0 ? (
-                          <>
-                            {" · "}
-                            <T>
-                              Events: <Var>{plugin.manifest.subscriptions.join(", ")}</Var>
-                            </T>
-                          </>
-                        ) : null}
-                      </div>
-                    </div>
-                    <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
-                      {plugin.enabled && plugin.manifest.slots.includes("right-panel") ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveRightPluginId(plugin.manifest.id);
-                            setManagerOpen(false);
-                          }}
-                          style={{
-                            fontSize: 11,
-                            padding: "4px 8px",
-                            borderRadius: 6,
-                            border: "1px solid var(--border, #27272a)",
-                            cursor: "pointer",
-                          }}
-                        >
-                          <T>Panel</T>
-                        </button>
-                      ) : null}
-                      {plugin.enabled && plugin.manifest.slots.includes("sidebar-tab") ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveTabPluginId(plugin.manifest.id);
-                            setManagerOpen(false);
-                          }}
-                          style={{
-                            fontSize: 11,
-                            padding: "4px 8px",
-                            borderRadius: 6,
-                            border: "1px solid var(--border, #27272a)",
-                            cursor: "pointer",
-                          }}
-                        >
-                          <T>Tab</T>
-                        </button>
-                      ) : null}
-                      {plugin.enabled && plugin.manifest.slots.includes("modal") ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveModalPluginId(plugin.manifest.id);
-                            setManagerOpen(false);
-                          }}
-                          style={{
-                            fontSize: 11,
-                            padding: "4px 8px",
-                            borderRadius: 6,
-                            border: "1px solid var(--border, #27272a)",
-                            cursor: "pointer",
-                          }}
-                        >
-                          <T>Modal</T>
-                        </button>
-                      ) : null}
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => void handleToggle(plugin.manifest.id, !plugin.enabled)}
-                        style={{
-                          fontSize: 11,
-                          padding: "4px 8px",
-                          borderRadius: 6,
-                          border: "1px solid var(--border, #27272a)",
-                          cursor: "pointer",
-                        }}
-                      >
-                        {plugin.enabled ? gt("Disable") : gt("Enable")}
-                      </button>
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => void handleUninstall(plugin.manifest.id)}
-                        style={{
-                          fontSize: 11,
-                          padding: "4px 8px",
-                          borderRadius: 6,
-                          border: "1px solid var(--border, #27272a)",
-                          cursor: "pointer",
-                        }}
-                      >
-                        <T>Remove</T>
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      <button
-        type="button"
-        onClick={() => {
-          void fetchPlugins();
-          setManagerOpen((open) => !open);
-        }}
-        aria-label={gt("M3 Plugins")}
-        style={{
-          position: "fixed",
-          bottom: 14,
-          right: 16,
-          zIndex: 50,
-          display: "flex",
-          alignItems: "center",
-          gap: 6,
-          padding: "5px 10px",
-          borderRadius: 999,
-          fontSize: 11,
-          fontWeight: 500,
-          background: "var(--popover, #18181b)",
-          color: "var(--popover-foreground, #fafafa)",
-          border: "1px solid var(--border, #27272a)",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.25)",
-          cursor: "pointer",
-        }}
-      >
-        <span>
-          <T>Plugins</T>
-        </span>
-        {activePlugins.length > 0 ? (
-          <span
-            style={{
-              padding: "0 5px",
-              borderRadius: 999,
-              fontSize: 10,
-              background: "var(--muted, #27272a)",
-            }}
-          >
-            {activePlugins.length}
-          </span>
-        ) : null}
-      </button>
     </>
   );
 }

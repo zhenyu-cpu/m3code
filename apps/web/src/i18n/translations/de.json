@@ -2303,71 +2303,9 @@
   "8fffd1cf07b7fbc6": "Ungültige Tastenkürzel-Konfiguration",
   "9e4394e5b89e57a1": "Deine Threads werden wiederhergestellt…",
   "5579a5d039c6962c": "{count, plural, one {{total} Thread wird aus der vorherigen Version migriert. Du kannst weiterarbeiten, während das läuft.} other {{total} Threads werden aus der vorherigen Version migriert. Du kannst weiterarbeiten, während das läuft.}}",
-  "f3f037069970a30b": "Install failed",
-  "6d3cb458522ca1ff": "Plugins reloaded",
-  "eea0c6c5371e3293": "Local path, git URL, or github:owner/repo",
-  "94289a28173e294d": "Deaktivieren",
-  "2c291721a16e936d": "Aktivieren",
-  "9b82b2b99c73e267": "M3 Plugins",
-  "a37646f7c2504a45": "M3 Plugins",
-  "bb8fff52ca52ac6b": [
-    "User-space plugins loaded from",
-    " ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": {
-        "i": 2,
-        "k": "_gt_value_2",
-        "v": "v"
-      }
-    }
-  ],
-  "c8e5d8e9e51be6fb": "Neu laden",
-  "f53cc2278f5d8808": "Symlink",
-  "b848773fd942cc02": "Install",
-  "9c116592a06f4bf9": [
-    "Drop a folder with ",
-    {
-      "t": "code",
-      "i": 1,
-      "c": "plugin.json"
-    },
-    " into",
-    " ",
-    {
-      "t": "code",
-      "i": 2,
-      "c": {
-        "i": 3,
-        "k": "_gt_value_3",
-        "v": "v"
-      }
-    },
-    " ",
-    "or install one above."
-  ],
-  "b20ec7ee33222e70": [
-    "Slots: ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "1439e3a619d653ba": [
-    "Events: ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "66213fda21f8d13a": "Panel",
-  "58d8223cc47e7b06": "Tab",
-  "0dbf12855bc3c194": "Modal",
-  "111a44209dc6e701": "Entfernen",
-  "ebf33274ee2bbd52": "Plugins",
+  "292b22dd6b2872ea": "{name}-Panel schließen",
+  "1c5f9ac12b7a8345": "{name}-Tab schließen",
+  "d30b4d24c816fe1a": "{name}-Dialog schließen",
   "8117d2b1eaef9f82": [
     "Diese Umgebung wird von ",
     {
@@ -6377,6 +6315,7 @@
   "6ed1357c34d130ae": "Bestätigen, dass der Dev-Server läuft",
   "8dde65fb15633837": "Im Browser der Umgebung öffnen, der ihr Netzwerk erreicht",
   "a7cc5ea7388fc0bd": "Proxy und Firewall prüfen",
+  "c8e5d8e9e51be6fb": "Neu laden",
   "b54cf7575b169cc2": "Profil entfernt",
   "47c47bbab985e718": "Diese Adresse konnte nicht geöffnet werden",
   "f0287e8bebecf7c2": "Gib eine http- oder https-URL ein.",
@@ -7582,6 +7521,7 @@
   "f8d29f698314bb6e": "Wird erstellt…",
   "647bd066558e1add": "Standard",
   "84dc0da709ddecd1": "Einrichten",
+  "94289a28173e294d": "Deaktivieren",
   "568aae4a722512f5": "Erteilte Berechtigungen",
   "95e792b0c8b0121a": "Erstelle einen neuen Link, den du von diesem Client aus teilen kannst.",
   "c70997735272aa6c": "Kopiere das Token und kopple von einem anderen Client über den erreichbaren Host dieses Backends.",
@@ -8160,6 +8100,7 @@
   "d9b97f4f5da2517e": "WSL deaktivieren",
   "68916f6f608ece80": "Distribution wechseln",
   "afd31786b2fd29f0": "MagicDNS-Endpunkt ausstehend",
+  "2c291721a16e936d": "Aktivieren",
   "d087da5017f20fa2": "Keine Umgebung ausgewählt",
   "cb553d31c9d1b1c7": "Verbinde eine Umgebung, um ihre Einstellungen und Zugriffe zu sehen.",
   "9a84dc0e80037e05": "Diese App",
@@ -8602,6 +8543,7 @@
       "v": "v"
     }
   ],
+  "111a44209dc6e701": "Entfernen",
   "c424d877a3162380": "Sein API-Schlüssel wird aus dieser Umgebung gelöscht. Damit verknüpfte Provider-Instanzen zeigen eine Warnung, bis du sie woanders verknüpfst, und Server, die auf ihn zurückfallen, tun dies nicht mehr. Der Server selbst bleibt unverändert.",
   "a32fc6c5a36b6a95": "Server entfernen",
   "d6ad43bc4b700a88": "Es sind keine Browser-Profildaten zum Löschen verfügbar.",
@@ -9224,6 +9166,7 @@
   "9faeefc5fdec317d": "M3 Code will restart and start running a server on this computer again.",
   "5741e027bc5d5e4c": "Neu starten und ausschalten",
   "e09686bd65886c10": "Neu starten und einschalten",
+  "ca45b154ff877835": "Plugin-Anfrage fehlgeschlagen (Status {status})",
   "b8c82ba62b34f0e4": "Mikrofone, bevorzugte zuerst",
   "9fe08946d6dbd618": "Gespeichertes Mikrofon",
   "8101bb8e3c7427bf": "{name} nach oben verschieben",
@@ -9286,6 +9229,64 @@
   "dfabc4c20ab78d41": "Keine Lizenzen entsprechen dieser Suche.",
   "a6f0345697704afa": "Open-Source-Hinweise werden geladen…",
   "9268a10862868fe5": "Vorschau der Panel-Animation erneut abspielen",
+  "98855e54b751a4ea": "Plugin installiert",
+  "715ba7e015185017": "Installation fehlgeschlagen: {error}",
+  "409a1013985245fc": "Plugin deaktiviert",
+  "9e01c3b6de090268": "Plugin aktiviert",
+  "f4f4d16f4b618412": "Plugin-Update fehlgeschlagen: {error}",
+  "b70c2c0741c87e5d": "Plugin entfernt",
+  "157af7ac6c9f29de": "Entfernen fehlgeschlagen: {error}",
+  "6d3cb458522ca1ff": "Plugins reloaded",
+  "c94f44c47bf4a8a6": "Neu laden fehlgeschlagen: {error}",
+  "c1b7649ac731ed07": "Plugins",
+  "42e720ef08f4cbe6": "Installiere ein Plugin aus einem lokalen Ordner, einer git URL oder github:owner/repo.",
+  "0c5c5d0cbc7aa199": "Plugin-Quelle",
+  "eea0c6c5371e3293": "Lokaler Pfad, git URL oder github:owner/repo",
+  "e937ee0fad517484": "Verlinke den Quellordner, statt ihn zu kopieren, damit lokale Änderungen nach einem Reload erscheinen.",
+  "38c96e4e97492bd8": "Installierte Plugins per Symlink verknüpfen",
+  "60ece062c8d58682": "Liest Plugin-Manifeste erneut und aktualisiert die aktiven Slots.",
+  "977dd365c3fd3dd9": "Installierte Plugins",
+  "7f46b91052a91322": "Plugins werden geladen…",
+  "555617fca98703cf": "Plugin-Verzeichnis wird gelesen.",
+  "c5d0dc884f6bd4dc": "Plugins konnten nicht geladen werden",
+  "46e9f0d6812ff450": "Keine Plugins installiert",
+  "fabf6c4e6fff818b": "v{version} · {runtime}",
+  "4b8dc9dfdb817a64": "v{version} · {runtime} auf Port {port}",
+  "fa0acb51e24652b3": "Slots: {slots}",
+  "5b44478baafd2069": "keine",
+  "fe7e011a5a78a70c": "Events: {events}",
+  "1eb5b93c8c13c4aa": "Fehler: {error}",
+  "3304425650284acf": [
+    "Plugins im Benutzerbereich werden geladen aus",
+    " ",
+    { "t": "code", "i": 1, "c": { "i": 2, "k": "_gt_value_2", "v": "v" } },
+    ". Ihre Slots erscheinen im Chat, und Plugins können Bridge-Events austauschen."
+  ],
+  "b848773fd942cc02": "Installieren",
+  "9c116592a06f4bf9": [
+    "Ziehe einen Ordner mit ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "plugin.json"
+    },
+    " in",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": {
+        "i": 3,
+        "k": "_gt_value_3",
+        "v": "v"
+      }
+    },
+    " ",
+    "oder installiere oben einen."
+  ],
+  "66213fda21f8d13a": "Seitenleiste",
+  "58d8223cc47e7b06": "Registerkarte",
+  "0dbf12855bc3c194": "Dialog",
   "1c16849175c9fdd3": "{signal} senden",
   "3e2c2cacab23110c": [
     {
@@ -10776,7 +10777,7 @@
   "4889f7885396c26b": "Worktrees",
   "1de0df2b8a4fb96e": "Freigabe & Zugriff",
   "4c70e3e7b3e6c493": "Geheimnisse",
-  "79b768229c9ef672": "Wartung",
+  "79b768229c9ef672": "Maintenance",
   "54b188d65247e42f": "Labs",
   "f41ea186c275b56e": "Info",
   "af4b7734da1d5ce7": "Spracheingabe",
@@ -11008,6 +11009,15 @@
   "fd4ec272764a2405": "1password tresor zugangsdaten api-schlüssel",
   "ff679e74f97044e6": "Geheimnisanbieter hinzufügen",
   "ddd5990f613aebb4": "neu 1password tresor op cli konto",
+  "771054b6d008d94a": "Plugin-Verzeichnis",
+  "32fec6178e6ae67d": "Plugins Ordner Benutzerbereich Pfad Erweiterung Add-on Slots",
+  "53f67df2816275f4": "Plugin installieren",
+  "3eeaa0f7c6bfbee5": "Erweiterung hinzufügen lokaler Ordner git URL github Quelle Symlink",
+  "91d98425dc9d263d": "Symbolischer Link",
+  "94a8e45aead6c28e": "symbolischer Link Quellordner lokale Änderungen",
+  "d9ae0ec7a8aa2f7e": "Plugins neu laden",
+  "942060eef98e9ee2": "Manifeste Slots Plugins aktualisieren",
+  "b17aa6cb29efa05f": "aktivieren deaktivieren entfernen Panel Tab Dialog Liste",
   "b9b1dccabd2ed00d": "Archivierte Threads",
   "f505371f6f6fd624": "wiederherstellen wieder öffnen gelöscht verlauf projekte",
   "425f7ce2f24cb248": "Einstellungsbereiche",
