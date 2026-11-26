@@ -574,3 +574,34 @@ describe("sidebar settled pagination", () => {
     expect(screen.container.querySelectorAll("[data-thread-item]")).toHaveLength(loadedRows);
   });
 });
+
+describe("sidebar empty state", () => {
+  it("shows a single no-projects empty state", async () => {
+    vi.mocked(useProjects).mockReturnValue([]);
+    vi.mocked(useQuietThreadShells).mockReturnValue([]);
+    vi.mocked(useHandleNewThread).mockReturnValue({
+      activeDraftThread: null,
+      activeThread: null,
+      defaultProjectRef: null,
+      defaultProjectFallbackReady: true,
+      handleNewThread: vi.fn().mockResolvedValue(null),
+      routeDraftId: null,
+      routeThreadRef: null,
+    });
+
+    await using screen = await render(
+      <SidebarProvider>
+        <Sidebar routeReveal={{ observedKey: null, pendingKey: null }} />
+      </SidebarProvider>,
+    );
+
+    const emptyLabels = [...screen.container.querySelectorAll("span")].filter(
+      (node) => node.textContent?.trim() === "No projects yet",
+    );
+    const addButtons = [...screen.container.querySelectorAll("button")].filter(
+      (node) => node.textContent?.trim() === "Add project",
+    );
+    expect(emptyLabels).toHaveLength(1);
+    expect(addButtons).toHaveLength(1);
+  });
+});
